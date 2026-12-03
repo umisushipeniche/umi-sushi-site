@@ -1141,3 +1141,63 @@ html body main#home section[id],html body #booking,html body #menu{scroll-margin
   html body header.top:has(nav#umiMobileNav.is-open)~a.floatingReserva{visibility:hidden!important}
   html body main#home section[id],html body #booking,html body #menu{scroll-margin-top:72px!important}
 }
+
+
+/* V3 header logo and legibility fix: explicit brand column and crisp, dark labels. */
+html body header.top{
+  grid-template-columns:90px minmax(0,1fr) 100px!important;
+  background-color:var(--cream,#f4ecdf)!important;
+  background-image:radial-gradient(circle at 0 0,#dfc9a54a,transparent 30%),radial-gradient(circle at 100% 100%,#e3cda54a,transparent 30%)!important;
+}
+html body header.top>a.logo{
+  display:flex!important;
+  grid-column:1!important;grid-row:1!important;
+  justify-self:start!important;align-self:center!important;
+  position:relative!important;left:auto!important;top:auto!important;
+  width:66px!important;height:66px!important;min-width:66px!important;
+  padding:0!important;margin:0!important;overflow:visible!important;
+  opacity:1!important;visibility:visible!important;
+  transform:none!important;
+  z-index:2!important;
+}
+html body header.top>a.logo>img{
+  display:block!important;
+  width:66px!important;height:66px!important;min-width:66px!important;max-width:66px!important;
+  object-fit:contain!important;object-position:center!important;
+  opacity:1!important;visibility:visible!important;
+  filter:none!important;transform:none!important;clip-path:none!important;
+}
+html body header.top nav a,
+html body header.top nav a:not(.umiNavTakeaway),
+html body header.top nav a#headerTakeaway{
+  font-family:"DM Sans",Arial,sans-serif!important;
+  color:#302924!important;
+  font-weight:600!important;
+  text-shadow:none!important;
+  filter:none!important;
+  opacity:1!important;
+  -webkit-text-stroke:0!important;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:geometricPrecision;
+}
+html body header.top .umiLangSwitch button{
+  color:#302924!important;
+  font-weight:600!important;
+  text-shadow:none!important;opacity:1!important;
+}
+@media(min-width:601px) and (max-width:960px){
+  html body header.top{grid-template-columns:72px minmax(0,1fr) 90px!important}
+  html body header.top>a.logo,html body header.top>a.logo>img{
+    width:55px!important;height:55px!important;min-width:55px!important;max-width:55px!important;
+  }
+}
+@media(max-width:600px){
+  html body header.top{grid-template-columns:minmax(0,1fr) auto!important}
+  html body header.top>a.logo,html body header.top>a.logo>img{
+    width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;
+  }
+  html body header.top nav#umiMobileNav{
+    background-color:var(--cream,#f4ecdf)!important;
+    background-image:radial-gradient(circle at 0 0,#dfc9a54a,transparent 30%),radial-gradient(circle at 100% 100%,#e3cda54a,transparent 30%)!important;
+  }
+}
