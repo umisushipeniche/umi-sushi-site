@@ -844,3 +844,101 @@ html[lang="pt"] body .umiCompactFooter #mapLink::before{content:"Localização"!
 html body #space #gallery{scrollbar-width:none!important;-ms-overflow-style:none!important;}
 html body #space #gallery::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;}
 html body #space #gallery figcaption{display:none!important;}
+
+
+/* V3 2026-12-03: warm monochrome navigation, retaining UMI branding and all existing links. */
+html body header.top{
+  position:absolute!important;
+  top:0!important;left:0!important;right:0!important;width:100%!important;
+  display:grid!important;
+  grid-template-columns:104px minmax(0,1fr) 110px!important;
+  align-items:center!important;
+  gap:20px!important;
+  min-height:80px!important;height:80px!important;
+  padding:8px clamp(18px,3vw,52px)!important;
+  background:#f5efe5!important;background-color:#f5efe5!important;background-image:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  box-shadow:0 1px 0 rgba(68,45,30,.12)!important;
+  border-bottom:1px solid #dcd0c1!important;
+  color:#3e3028!important;
+  z-index:1000!important;
+}
+html body header.top>.logo{grid-column:1!important;grid-row:1!important;justify-self:start!important;align-self:center!important;margin:0!important}
+html body header.top>.logo img{width:62px!important;height:62px!important;max-width:62px!important;filter:none!important}
+html body header.top nav{
+  grid-column:2!important;grid-row:1!important;
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  justify-content:center!important;align-items:center!important;
+  order:initial!important;gap:clamp(12px,2.4vw,36px)!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  padding:0!important;margin:0!important;overflow:visible!important;
+}
+html body header.top nav a,html body header.top nav a:not(.umiNavTakeaway){
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  position:relative!important;
+  font-size:clamp(10px,.87vw,12px)!important;letter-spacing:.13em!important;
+  font-weight:500!important;line-height:1.4!important;
+  color:#3e3028!important;background:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:12px 0!important;margin:0!important;min-height:44px!important;
+  text-decoration:none!important;white-space:nowrap!important;
+}
+html body header.top nav a:hover,html body header.top nav a:focus-visible{
+  color:#76513b!important;text-decoration:underline!important;text-decoration-thickness:1px!important;
+  text-underline-offset:7px!important;
+}
+html body header.top nav a:first-child:after{
+  content:"";position:absolute;bottom:5px;left:0;right:0;height:1px;background:#654b3a;
+}
+html body header.top nav .umiNavTakeaway::before{display:none!important}
+html body header.top nav .umiNavTakeaway .umiTakeawayIcon{display:none!important}
+html body header.top>.topActions{grid-column:3!important;grid-row:1!important;justify-self:end!important;margin:0!important}
+html body header.top .umiLangSwitch{display:flex;align-items:center;justify-content:flex-end;gap:10px;white-space:nowrap}
+html body header.top .umiLangSwitch button{
+  appearance:none;border:0!important;border-radius:0!important;background:transparent!important;
+  color:#3e3028!important;box-shadow:none!important;
+  font:500 12px/1.5 inherit!important;letter-spacing:.08em;
+  padding:7px 1px!important;min-width:26px;cursor:pointer;
+  text-decoration:none!important;
+}
+html body header.top .umiLangSwitch button.is-active{
+  text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:7px!important;
+}
+html body header.top .umiLangSwitch button:focus-visible{outline:2px solid #76513b!important;outline-offset:3px}
+html body header.top .umiLangDivider{font-size:12px;color:#a39688}
+html body header.top #lang[hidden]{display:none!important}
+@media(min-width:601px) and (max-width:960px){
+  html body header.top{grid-template-columns:70px minmax(0,1fr) 90px!important;gap:10px!important;padding:8px 18px!important}
+  html body header.top nav{gap:clamp(9px,1.5vw,16px)!important}
+  html body header.top nav a,html body header.top nav a:not(.umiNavTakeaway){font-size:10px!important;letter-spacing:.045em!important}
+}
+@media(max-width:600px){
+  html body header.top{
+    grid-template-columns:1fr auto!important;grid-template-rows:auto auto!important;
+    height:auto!important;min-height:98px!important;
+    column-gap:12px!important;row-gap:0!important;padding:6px 4% 5px!important;
+  }
+  html body header.top>.logo{grid-column:1!important;grid-row:1!important}
+  html body header.top>.logo img{width:43px!important;height:43px!important;max-width:43px!important}
+  html body header.top>.topActions{grid-column:2!important;grid-row:1!important}
+  html body header.top nav{
+    grid-column:1/-1!important;grid-row:2!important;
+    display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    grid-auto-rows:auto!important;
+    justify-items:center!important;align-items:center!important;
+    gap:0 4px!important;max-width:100%!important;width:100%!important;
+    padding:0!important;
+  }
+  html body header.top nav a:not(.umiNavTakeaway){
+    font-size:clamp(9px,2.45vw,12px)!important;letter-spacing:.02em!important;
+    min-width:0!important;max-width:100%!important;padding:6px 0!important;
+    min-height:31px!important;
+  }
+  html body header.top nav .umiNavTakeaway{
+    grid-column:2/4!important;grid-row:2!important;justify-self:center!important;
+    font-size:11px!important;letter-spacing:.09em!important;
+    padding:3px 4px!important;min-height:29px!important;
+  }
+  html body header.top .umiLangSwitch{gap:8px}
+  html body header.top .umiLangSwitch button{font-size:12px!important;padding:7px 1px!important}
+}
