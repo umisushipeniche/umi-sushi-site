@@ -1364,3 +1364,56 @@ html body #space #gallery figure[data-marquee-copy]{
 @media(prefers-reduced-motion:reduce){
   html body #space #gallery{scroll-snap-type:x proximity!important}
 }
+
+
+/* V3 contact popup: match the reservation section's warm cream palette.
+   Appearance only: keep modal layout, fields, validation, privacy and submit behavior. */
+html body .umiContactOverlay #contact.umiContact{
+  background:#f6ecdc!important;
+  background-image:radial-gradient(circle at 0 0,rgba(223,201,165,.18),transparent 44%),
+                   radial-gradient(circle at 100% 100%,rgba(227,205,165,.14),transparent 44%)!important;
+  color:#302924!important;
+  border-color:#dfcbb1!important;
+  box-shadow:0 25px 85px rgba(20,15,12,.32)!important;
+}
+html body .umiContactOverlay #contact .umiContactIntro h2{
+  color:#302924!important;
+  text-shadow:none!important;
+}
+html body .umiContactOverlay #contact .umiContactIntro p,
+html body .umiContactOverlay #contact .umiContactAddress,
+html body .umiContactOverlay #contact .umiContactAddress strong,
+html body .umiContactOverlay #contact .umiContactBrand .eyebrow,
+html body .umiContactOverlay #contact .umiContactForm label:not(.umiContactConsent),
+html body .umiContactOverlay #contact .umiContactConsent{
+  color:#302924!important;
+  text-shadow:none!important;
+}
+html body .umiContactOverlay #contact .umiContactConsent a{
+  color:#74532e!important;
+  text-decoration:underline!important;
+}
+html body .umiContactOverlay #contact .umiContactForm input:not([type=checkbox]),
+html body .umiContactOverlay #contact .umiContactForm textarea{
+  color:#302924!important;
+  background:#fffaf2!important;
+  border-color:#d6c6b1!important;
+}
+html body .umiContactOverlay #contact .umiContactForm input:focus-visible,
+html body .umiContactOverlay #contact .umiContactForm textarea:focus-visible{
+  outline:2px solid #a87d45!important;
+  outline-offset:2px!important;
+}
+html body .umiContactOverlay #contact .umiContactClose{
+  background:#f9f1e4!important;
+  color:#302924!important;
+  border-color:#c8ad86!important;
+}
+html body .umiContactOverlay #contact .umiContactSubmit p{
+  color:#5f492c!important;
+}
+html body .umiContactOverlay #contact .umiContactSubmit button{
+  background:#c9a361!important;
+  color:#302924!important;
+  border-color:#b9955a!important;
+}
