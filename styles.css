@@ -1249,7 +1249,7 @@ html body main#home>.hero .heroCopy .umiHeroSemanticTitle{
 html body main#home>.hero .umiHeroBrand{
   display:flex;
   flex-direction:column;
-  align-items:flex-start;
+  align-items:center;
   width:max-content;
   max-width:100%;
   color:#f0d3a0;
@@ -1261,7 +1261,7 @@ html body main#home>.hero .umiHeroFish{
   height:auto;
   aspect-ratio:320/145;
   object-fit:contain;
-  margin:0 0 0.1em 4%;
+  margin:0 0 0.1em;
 }
 html body main#home>.hero .umiHeroUMI{
   font-family:"Cormorant Garamond",Georgia,serif;
@@ -1277,13 +1277,15 @@ html body main#home>.hero .umiHeroSushi{
   font-weight:500;
   letter-spacing:.32em;
   line-height:1.08;
-  padding-left:.12em;
+  padding-left:0;
+  text-align:center;
+  align-self:center;
   margin-top:10px;
 }
 @media(max-width:600px){
   html body main#home>.hero .umiHeroFish{
     width:clamp(112px,30vw,145px);
-    margin-left:3%;
+    margin-left:0;
   }
   html body main#home>.hero .umiHeroUMI{
     font-size:clamp(62px,17vw,90px);
