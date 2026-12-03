@@ -1417,3 +1417,23 @@ html body .umiContactOverlay #contact .umiContactSubmit button{
   color:#302924!important;
   border-color:#b9955a!important;
 }
+
+
+/* V3 mobile hero: hide decorative fish and keep the Portuguese tagline on one line. */
+@media(max-width:600px){
+  html body main#home>.hero .umiHeroFish{
+    display:none!important;
+  }
+  html body main#home>.hero #heroSubtitle{
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    white-space:nowrap!important;
+    font-family:Georgia,serif!important;
+    font-size:clamp(7.4px,2.15vw,10px)!important;
+    font-weight:500!important;
+    letter-spacing:0!important;
+    line-height:1.55!important;
+    text-transform:uppercase!important;
+  }
+}
