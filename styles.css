@@ -1234,3 +1234,68 @@ html body header.top nav#umiMobileNav > a#headerTakeaway > span{
     letter-spacing:.045em!important;
   }
 }
+
+
+/* V3 only: hero brand hierarchy using UMI's original fish silhouette.
+   Preserve existing hero image, overlay, palette, reservation/menu links and copy. */
+html body main#home>.hero .heroCopy .umiHeroSemanticTitle{
+  position:absolute!important;
+  width:1px!important;height:1px!important;
+  padding:0!important;margin:-1px!important;
+  overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;
+  white-space:nowrap!important;border:0!important;
+}
+html body main#home>.hero .umiHeroBrand{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  width:max-content;
+  max-width:100%;
+  color:#f0d3a0;
+  text-shadow:0 3px 18px rgba(0,0,0,.58);
+}
+html body main#home>.hero .umiHeroFish{
+  display:block;
+  width:clamp(135px,17vw,195px);
+  height:auto;
+  aspect-ratio:320/145;
+  object-fit:contain;
+  margin:0 0 0.1em 4%;
+}
+html body main#home>.hero .umiHeroUMI{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-weight:400;
+  font-size:clamp(78px,9vw,124px);
+  letter-spacing:.045em;
+  line-height:.82;
+  white-space:nowrap;
+}
+html body main#home>.hero .umiHeroSushi{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(23px,2.7vw,34px);
+  font-weight:500;
+  letter-spacing:.32em;
+  line-height:1.08;
+  padding-left:.12em;
+  margin-top:10px;
+}
+@media(max-width:600px){
+  html body main#home>.hero .umiHeroFish{
+    width:clamp(112px,30vw,145px);
+    margin-left:3%;
+  }
+  html body main#home>.hero .umiHeroUMI{
+    font-size:clamp(62px,17vw,90px);
+    letter-spacing:.035em;
+    line-height:.87;
+  }
+  html body main#home>.hero .umiHeroSushi{
+    font-size:clamp(19px,5vw,25px);
+    letter-spacing:.28em;
+    margin-top:7px;
+  }
+  html body main#home>.hero .heroCopy{
+    top:56%;
+  }
+}
