@@ -1201,3 +1201,36 @@ html body header.top .umiLangSwitch button{
     background-image:radial-gradient(circle at 0 0,#dfc9a54a,transparent 30%),radial-gradient(circle at 100% 100%,#e3cda54a,transparent 30%)!important;
   }
 }
+
+
+/* V3 2026-12-03: exact same typographic treatment for every desktop header link. */
+@media(min-width:601px){
+  html body header.top nav#umiMobileNav > a,
+  html body header.top nav#umiMobileNav > a.umiNavTakeaway,
+  html body header.top nav#umiMobileNav > a#headerTakeaway{
+    color:#302924!important;
+    font-family:"DM Sans",Arial,sans-serif!important;
+    font-size:12px!important;
+    font-weight:600!important;
+    letter-spacing:.12em!important;
+    line-height:1.4!important;
+    text-transform:uppercase!important;
+    text-shadow:none!important;
+    opacity:1!important;filter:none!important;
+  }
+}
+html body header.top nav#umiMobileNav > a#headerTakeaway > span{
+  color:inherit!important;
+  font:inherit!important;
+  letter-spacing:inherit!important;
+  text-shadow:none!important;
+  opacity:1!important;
+}
+@media(min-width:601px) and (max-width:960px){
+  html body header.top nav#umiMobileNav > a,
+  html body header.top nav#umiMobileNav > a.umiNavTakeaway,
+  html body header.top nav#umiMobileNav > a#headerTakeaway{
+    font-size:10px!important;
+    letter-spacing:.045em!important;
+  }
+}
