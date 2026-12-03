@@ -1346,3 +1346,21 @@ html body header.top .umiLangSwitch button{
     text-shadow:none!important;
   }
 }
+
+
+/* V3 Ambiente gallery: continuous right-to-left motion with manual touch and arrow navigation. */
+html body #space #gallery{
+  scroll-snap-type:none!important;
+  scroll-behavior:auto!important;
+  overflow-x:auto!important;
+  overscroll-behavior-inline:contain;
+  -webkit-overflow-scrolling:touch;
+}
+html body #space #gallery figure,
+html body #space #gallery figure[data-marquee-copy]{
+  scroll-snap-align:none!important;
+  flex-shrink:0!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html body #space #gallery{scroll-snap-type:x proximity!important}
+}
