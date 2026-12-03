@@ -942,3 +942,77 @@ html body header.top #lang[hidden]{display:none!important}
   html body header.top .umiLangSwitch{gap:8px}
   html body header.top .umiLangSwitch button{font-size:12px!important;padding:7px 1px!important}
 }
+
+
+/* V3 header polish: remove legacy Takeaway button treatment at every breakpoint. */
+html body header.top nav a.umiNavTakeaway,
+html body header.top nav a#headerTakeaway{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  color:#3e3028!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;text-shadow:none!important;
+  font-weight:500!important;letter-spacing:.1em!important;
+  padding:12px 0!important;margin:0!important;min-height:44px!important;
+  position:relative!important;grid-column:auto;grid-row:auto;
+}
+html body header.top nav a#headerTakeaway:hover,
+html body header.top nav a#headerTakeaway:focus-visible{
+  color:#76513b!important;background:transparent!important;text-decoration:underline!important;
+  text-underline-offset:7px!important;
+}
+html body header.top nav a#headerTakeaway::before,
+html body header.top nav a#headerTakeaway svg{display:none!important}
+@media(max-width:600px){
+  html body header.top{
+    box-sizing:border-box!important;left:0!important;right:0!important;width:100%!important;
+    overflow:visible!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-rows:46px auto!important;
+    min-height:0!important;height:auto!important;
+    gap:0 10px!important;
+    padding:6px 12px 8px!important;
+  }
+  html body header.top>.logo{
+    display:flex!important;position:relative!important;left:auto!important;
+    transform:none!important;align-items:center!important;
+    width:auto!important;max-width:100%!important;
+    margin:0!important;padding:0!important;overflow:visible!important;
+  }
+  html body header.top>.logo img{
+    width:43px!important;height:43px!important;max-width:43px!important;
+    display:block!important;position:static!important;transform:none!important;
+    margin:0!important;clip-path:none!important;
+  }
+  html body header.top nav{
+    grid-column:1/-1!important;grid-row:2!important;
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-template-rows:32px 32px!important;
+    grid-auto-flow:row!important;
+    justify-items:stretch!important;align-items:center!important;
+    width:100%!important;max-width:none!important;min-width:0!important;
+    gap:2px 6px!important;padding:0!important;margin:0!important;
+    overflow:visible!important;
+  }
+  html body header.top nav a,
+  html body header.top nav a:not(.umiNavTakeaway),
+  html body header.top nav a#headerTakeaway{
+    grid-row:auto!important;grid-column:auto!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:100%!important;min-width:0!important;max-width:none!important;
+    padding:4px 1px!important;margin:0!important;min-height:29px!important;
+    font-size:clamp(10px,2.7vw,12px)!important;
+    font-weight:500!important;letter-spacing:.015em!important;
+    color:#3e3028!important;background:transparent!important;border:0!important;
+    border-radius:0!important;box-shadow:none!important;text-shadow:none!important;
+    white-space:nowrap!important;
+  }
+  html body header.top nav a:nth-child(4){grid-column:1/2!important;grid-row:2!important}
+  html body header.top nav a:nth-child(5){grid-column:3/4!important;grid-row:2!important}
+  html body header.top nav a:first-child:after{bottom:2px}
+  html body header.top>.topActions{
+    grid-column:2!important;grid-row:1!important;justify-self:end!important;
+    align-self:center!important;position:static!important;transform:none!important;
+  }
+  html body header.top .umiLangSwitch{gap:7px!important}
+}
