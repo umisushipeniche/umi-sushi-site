@@ -1103,3 +1103,41 @@ html body header.top .umiMobileMenuToggle{display:none!important}
   html body header.top nav#umiMobileNav a:hover,
   html body header.top nav#umiMobileNav a:focus-visible{background:rgba(78,55,37,.06)!important}
 }
+
+
+/* V3 2026-12-03: sticky monochrome header + reservation directly below it. */
+html body header.top{
+  position:fixed!important;
+  top:0!important;left:0!important;right:0!important;
+  z-index:1000!important;
+}
+html body a.floatingReserva{
+  position:fixed!important;
+  top:92px!important;
+  right:clamp(16px,3vw,52px)!important;
+  bottom:auto!important;left:auto!important;
+  transform:none!important;
+  writing-mode:horizontal-tb!important;
+  z-index:900!important;
+  min-width:0!important;max-width:none!important;
+  padding:13px 18px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  white-space:nowrap!important;
+}
+html body main#home section[id],html body #booking,html body #menu{scroll-margin-top:94px!important}
+@media(max-width:600px){
+  html body header.top{
+    position:fixed!important;
+    top:0!important;
+    height:60px!important;min-height:60px!important;
+  }
+  html body a.floatingReserva{
+    top:73px!important;right:12px!important;
+    bottom:auto!important;left:auto!important;
+    padding:11px 14px!important;
+    font-size:11px!important;
+    min-width:0!important;max-width:none!important;
+  }
+  html body header.top:has(nav#umiMobileNav.is-open)~a.floatingReserva{visibility:hidden!important}
+  html body main#home section[id],html body #booking,html body #menu{scroll-margin-top:72px!important}
+}
