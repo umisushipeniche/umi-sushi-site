@@ -1299,3 +1299,48 @@ html body main#home>.hero .umiHeroSushi{
     top:56%;
   }
 }
+
+
+/* V3 palette unification: copy the existing qualities.light strip's cream background and label typography. */
+html body header.top,
+html body header.top:has(+ main){
+  background-color:#f6ebdb!important;
+  background-image:radial-gradient(circle at 0 0,#dfc9a54a,transparent 30%),radial-gradient(circle at 100% 100%,#e3cda54a,transparent 30%)!important;
+  color:#302924!important;
+}
+@media(min-width:601px){
+  html body header.top nav#umiMobileNav > a,
+  html body header.top nav#umiMobileNav > a.umiNavTakeaway,
+  html body header.top nav#umiMobileNav > a#headerTakeaway{
+    font-family:"DM Sans",sans-serif!important;
+    color:#302924!important;
+    font-size:11px!important;
+    font-weight:500!important;
+    letter-spacing:.1em!important;
+    line-height:1.4!important;
+    text-shadow:none!important;
+  }
+}
+html body header.top .umiLangSwitch button{
+  font-family:"DM Sans",sans-serif!important;
+  font-size:11px!important;
+  color:#302924!important;
+  font-weight:500!important;
+  letter-spacing:.1em!important;
+  text-shadow:none!important;
+}
+@media(max-width:600px){
+  html body header.top nav#umiMobileNav{
+    background-color:#f6ebdb!important;
+    background-image:radial-gradient(circle at 0 0,#dfc9a54a,transparent 30%),radial-gradient(circle at 100% 100%,#e3cda54a,transparent 30%)!important;
+  }
+  html body header.top nav#umiMobileNav > a,
+  html body header.top nav#umiMobileNav > a#headerTakeaway{
+    font-family:"DM Sans",sans-serif!important;
+    color:#302924!important;
+    font-size:11px!important;
+    font-weight:500!important;
+    letter-spacing:.1em!important;
+    text-shadow:none!important;
+  }
+}
