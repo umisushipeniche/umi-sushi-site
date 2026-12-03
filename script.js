@@ -102,3 +102,26 @@ $('lang').onclick=()=>{lang=lang==='pt'?'en':'pt';localStorage.setItem('umi-lang
 // Contactos dialog behavior: nav opens, backdrop/close/Escape dismiss, keyboard focus stays inside.
 (function(){const dialog=document.getElementById('contactDialog'),panel=document.getElementById('contact'),close=document.getElementById('contactClose');if(!dialog||!panel||!close)return;let previousFocus=null;function open(){previousFocus=document.activeElement;dialog.hidden=false;document.body.classList.add('umiContactModalOpen');close.focus()}function dismiss(){dialog.hidden=true;document.body.classList.remove('umiContactModalOpen');if(location.hash==='#contact')history.replaceState(null,'',location.pathname+location.search);if(previousFocus&&previousFocus.isConnected)previousFocus.focus()}document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));close.addEventListener('click',dismiss);dialog.querySelector('.umiContactBackdrop').addEventListener('click',dismiss);document.addEventListener('keydown',e=>{if(dialog.hidden)return;if(e.key==='Escape'){e.preventDefault();dismiss()}else if(e.key==='Tab'){const focusable=[...panel.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([tabindex="-1"]),textarea:not([disabled]),select:not([disabled])')].filter(el=>el.getClientRects().length);if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});if(location.hash==='#contact')open();window.addEventListener('hashchange',()=>{if(location.hash==='#contact')open()})})();
 
+
+// V3: accessible mobile header menu; keeps all existing destinations and dialogs.
+(function(){
+  const toggle=document.getElementById('umiMobileMenuToggle');
+  const nav=document.getElementById('umiMobileNav');
+  if(!toggle||!nav)return;
+  function setOpen(open){
+    nav.classList.toggle('is-open',open);
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
+  }
+  toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
+  nav.addEventListener('click',event=>{if(event.target.closest('a'))setOpen(false)});
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){
+      setOpen(false);toggle.focus();
+    }
+  });
+  document.addEventListener('click',event=>{
+    if(toggle.getAttribute('aria-expanded')==='true'&&!toggle.contains(event.target)&&!nav.contains(event.target))setOpen(false);
+  });
+  window.addEventListener('resize',()=>{if(window.innerWidth>600)setOpen(false)});
+})();
