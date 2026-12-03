@@ -897,7 +897,7 @@ html body header.top .umiLangSwitch{display:flex;align-items:center;justify-cont
 html body header.top .umiLangSwitch button{
   appearance:none;border:0!important;border-radius:0!important;background:transparent!important;
   color:#3e3028!important;box-shadow:none!important;
-  font:500 12px/1.5 inherit!important;letter-spacing:.08em;
+  font-family:inherit!important;font-size:12px!important;font-weight:500!important;line-height:1.5!important;letter-spacing:.08em;
   padding:7px 1px!important;min-width:26px;cursor:pointer;
   text-decoration:none!important;
 }
