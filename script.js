@@ -131,15 +131,16 @@ $('lang').onclick=()=>{lang=lang==='pt'?'en':'pt';localStorage.setItem('umi-lang
    Original image data is left untouched; duplicates are visual-only and aria-hidden. */
 const setupUmiGalleryMarquee=(()=>{
   let node=null, originals=[],cycle=0,lastTime=0,pausedUntil=0,hovered=false,touching=false,visible=false;
-  let initialized=false,resizeJob=0;
+  let initialized=false,resizeJob=0,position=0;
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const speed=24; // pixels per second; slow enough to appreciate each photograph
+  const speed=38; // pixels per second; visible but gentle on mobile
   function build(){
     if(!node)return;
     const existing=[...node.children].filter(el=>!el.hasAttribute('data-marquee-copy'));
     node.replaceChildren(...existing);
     originals=existing;
     cycle=0;
+    position=0;
     if(motion.matches||!originals.length)return;
     const first=originals[0],last=originals[originals.length-1];
     const gap=parseFloat(getComputedStyle(node).columnGap)||0;
@@ -158,13 +159,16 @@ const setupUmiGalleryMarquee=(()=>{
       repetitions++;
     }
     node.scrollLeft=0;
+    position=0;
   }
   function tick(now){
     if(node){
       const dt=lastTime?Math.min(now-lastTime,80):0;
       if(cycle>0&&visible&&!document.hidden&&!motion.matches&&!hovered&&!touching&&now>=pausedUntil){
-        node.scrollLeft+=dt*speed/1000;
-        if(node.scrollLeft>=cycle)node.scrollLeft-=cycle;
+        // Keep fractional progress in JS: iOS Safari rounds subpixel scrollLeft writes.
+        position+=dt*speed/1000;
+        if(position>=cycle)position%=cycle;
+        node.scrollLeft=position;
       }
     }
     lastTime=now;
@@ -178,21 +182,26 @@ const setupUmiGalleryMarquee=(()=>{
     initialized=true;
     const observer=new IntersectionObserver(entries=>{visible=!!entries[0]?.isIntersecting},{threshold:0.05});
     observer.observe(gallery);
-    gallery.addEventListener('mouseenter',()=>{hovered=true});
-    gallery.addEventListener('mouseleave',()=>{hovered=false;pausedUntil=performance.now()+1200});
+    // Touch browsers synthesize mouseenter after tapping; only hover-pause on real hover pointers.
+    if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+      gallery.addEventListener('mouseenter',()=>{hovered=true});
+      gallery.addEventListener('mouseleave',()=>{hovered=false;pausedUntil=performance.now()+1200});
+    }
     gallery.addEventListener('touchstart',()=>{touching=true},{passive:true});
-    gallery.addEventListener('touchend',()=>{touching=false;pausedUntil=performance.now()+3500},{passive:true});
+    gallery.addEventListener('touchend',()=>{touching=false;hovered=false;position=gallery.scrollLeft;pausedUntil=performance.now()+2200},{passive:true});
     gallery.addEventListener('touchcancel',()=>{touching=false},{passive:true});
     gallery.addEventListener('focusin',()=>{hovered=true});
-    gallery.addEventListener('focusout',()=>{hovered=false;pausedUntil=performance.now()+1500});
+    gallery.addEventListener('focusout',()=>{hovered=false;position=gallery.scrollLeft;pausedUntil=performance.now()+1500});
     const prev=document.getElementById('galleryPrev');
     const next=document.getElementById('galleryNext');
     for(const button of [prev,next])if(button){
       button.addEventListener('click',()=>{
-        pausedUntil=performance.now()+5000;
+        pausedUntil=performance.now()+4000;
         if(button===prev&&cycle>0&&gallery.scrollLeft<gallery.clientWidth){
           gallery.scrollLeft+=cycle;
         }
+        // Wait for the smooth arrow scroll to finish before following its new position.
+        window.setTimeout(()=>{if(node===gallery)position=gallery.scrollLeft},850);
       },{capture:true});
     }
     window.addEventListener('resize',()=>{
