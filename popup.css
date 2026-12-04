@@ -20,3 +20,24 @@
   #umiEventImage{width:auto;max-width:100%;height:auto;max-height:44dvh;object-fit:contain;margin:0 auto}
   #umiEventOverlay .umiEventFooter{padding:6px 10px;font-size:11px}
 }
+
+
+/* V3: footer-triggered hours calendar, with readable ordinary hours and seasonal dates. */
+#umiEventSpecial[hidden],#umiEventOverlay[hidden]{display:none!important}
+#umiEventPanel{background:#f6ecdc;border-color:#c8aa83;color:#302924;box-shadow:0 20px 70px rgba(0,0,0,.4)}
+#umiEventHead{background:#f6ebdb;color:#302924;border-bottom:1px solid #d5c1a8}
+#umiEventClose{background:#fffaf2;border-color:#c8aa83;color:#302924}
+#umiEventClose:focus-visible{outline:2px solid #a87d45}
+#umiEventBody{background:#f6ecdc;color:#302924;padding:16px;scrollbar-color:#ad8956 transparent}
+#umiRegularHoursTitle,#umiEventSpecialTitle{font:600 clamp(14px,2.4vw,17px)/1.4 Arial,sans-serif;color:#302924;margin:0 0 8px}
+#umiRegularHoursText{font:14px/1.7 Arial,sans-serif;white-space:pre-line;margin:0}
+#umiEventSpecial{margin-top:18px;border-top:1px solid #d7c3a9;padding-top:16px}
+#umiEventImage{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain}
+#umiEventOverlay .umiEventFooter{background:#f6ebdb;color:#785b33;border-top:1px solid #d5c1a8}
+body.umiEventOpen{overflow:hidden}
+@media(max-width:480px){
+  #umiEventPanel{width:min(90vw,390px);max-height:85dvh}
+  #umiEventBody{display:block;padding:13px;overflow-y:auto}
+  #umiEventImage{width:100%;height:auto;max-height:none}
+  #umiRegularHoursText{font-size:13px}
+}
