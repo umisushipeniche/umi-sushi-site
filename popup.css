@@ -41,3 +41,55 @@ body.umiEventOpen{overflow:hidden}
   #umiEventImage{width:100%;height:auto;max-height:none}
   #umiRegularHoursText{font-size:13px}
 }
+
+/* Permanent UMI monthly calendar, dark gold palette and a visible footer entry. */
+html body .umiCompactFooter .footerHours #umiCalendarButton{
+ display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;
+ max-width:100%;margin:7px 0 0;padding:7px 9px;border:1px solid #b9955a;border-radius:4px;
+ background:transparent;color:#e6c78f;font:500 11px/1.35 "DM Sans",sans-serif;text-align:left;min-height:36px;
+}
+#umiCalendarButton svg{flex:none}#umiCalendarButton span{min-width:0}#umiCalendarButton:hover,#umiCalendarButton:focus-visible{background:#d6b57520;outline:2px solid #d6b575;outline-offset:2px}
+#umiEventPanel{background:#231e19;color:#f4e8d6;border:1px solid #b9955a;width:min(94vw,480px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+#umiEventHead{background:#231e19;color:#e6c78f;border-bottom:1px solid #5e4d38;padding:12px 16px}
+#umiEventTitle{color:#e6c78f;font:600 clamp(18px,4vw,23px)/1.2 "Cormorant Garamond",Georgia,serif}
+#umiEventClose{color:#f4e8d6;background:#352d24;border-color:#96754b}
+#umiEventBody{display:block;background:#231e19;color:#f4e8d6;padding:14px 16px;scrollbar-color:#ad8956 transparent}
+#umiEventOverlay .umiEventFooter{background:#231e19;color:#c6a575;border-color:#5e4d38}
+#umiRegularHoursTitle,#umiEventSpecialTitle{color:#e6c78f}
+#umiRegularHoursText{font:13px/1.6 "DM Sans",sans-serif;color:#e3d3be}
+#umiEventSpecial{border-color:#5e4d38}#umiEventImage{width:100%;max-height:none}
+#umiCalendar{font:13px/1.45 "DM Sans",Arial,sans-serif}
+.umiCalNav{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:12px}
+.umiCalNav button,#umiCalToday{appearance:none;min-height:40px;border:1px solid #96754b;border-radius:5px;background:#302923;color:#e6c78f;cursor:pointer}
+.umiCalNav button{flex:0 0 38px;font-size:26px;line-height:1}
+.umiCalNav button:disabled{opacity:.35;cursor:default}
+.umiCalSelect{display:flex;gap:5px;flex:1;min-width:0;justify-content:center}
+.umiCalSelect select{min-width:0;border:1px solid #96754b;border-radius:4px;background:#302923;color:#f0ddbe;padding:7px 4px;font:500 13px/1.4 "DM Sans",sans-serif;min-height:40px}
+.umiCalSelect select:first-child{width:min(100%,150px)}.umiCalSelect select:last-child{width:76px}
+.umiCalGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.umiCalWeekday{font-size:11px;color:#d6b575;text-align:center;padding:3px 0 6px}
+.umiCalDay{position:relative;display:grid;place-items:center;min-width:0;min-height:43px;padding:4px 0 8px;border:1px solid transparent;border-radius:5px;background:#352e26;color:#f4e8d6;font:500 14px/1 "DM Sans",sans-serif;cursor:pointer}
+.umiCalDay.closed{background:#54312e;color:#ffc5bd}.umiCalDay.special{background:#69502f;color:#fff0d3}.umiCalDay.unknown{background:#2c2823;color:#b9ab99}
+.umiCalDay[aria-pressed="true"]{border:2px solid #e6c78f;box-shadow:inset 0 0 0 1px #231e19}
+.umiCalDay[aria-current="date"]{text-decoration:underline;text-underline-offset:3px}
+.umiCalDot{position:absolute;bottom:4px;left:calc(50% - 2.5px);height:5px;width:5px;border-radius:50%;background:#e6c78f}
+.umiCalDot.occasion{background:#e6c78f80}
+.umiCalLegend{display:flex;flex-wrap:wrap;gap:7px 12px;margin:12px 0;color:#e3d3be;font-size:10px}
+.umiCalLegend span{display:inline-flex;align-items:center;gap:5px}.umiCalLegend i{width:9px;height:9px;display:inline-block;border-radius:2px;background:#352e26;border:1px solid #79634b}
+.umiCalLegend i.closed{background:#a3574e}.umiCalLegend i.special{background:#97713c}.umiCalLegend i.holiday{border-radius:50%;background:#e6c78f;border:0}
+#umiCalDetails{border-top:1px solid #5e4d38;padding-top:12px;min-height:100px}
+.umiCalDateTitle{margin:0 0 6px;color:#e6c78f;font:600 19px/1.2 "Cormorant Garamond",Georgia,serif}
+.umiCalHoliday{margin:5px 0;color:#e6c78f;font-weight:600}.umiCalHoliday small{display:block;font-weight:400;color:#c6b5a0;font-size:11px}
+.umiCalStatus{font-weight:600;margin:6px 0;color:#b6d2a7}.umiCalStatus.closed{color:#ffc5bd}.umiCalStatus.special{color:#e6c78f}.umiCalStatus.unknown{color:#d6b575}
+.umiCalHoursRow{display:flex;justify-content:space-between;gap:12px;margin:5px 0;color:#f4e8d6}.umiCalNote{margin:8px 0;white-space:pre-line}
+#umiCalToday{margin-top:9px;padding:7px 15px;min-height:36px;font-size:12px}
+#umiCalNotice{margin:10px 0 14px;font-size:11px;color:#c6b5a0}
+#umiCalendar button:focus-visible,#umiCalendar select:focus-visible{outline:2px solid #e6c78f;outline-offset:2px}
+#umiEventBody .umiRegularHours{border-top:1px solid #5e4d38;padding-top:12px}
+@media(max-width:480px){
+ #umiEventPanel{width:100%;max-width:420px;max-height:calc(100dvh - 16px)}
+ #umiEventHead{padding:9px 12px}#umiEventBody{padding:12px}
+ .umiCalGrid{gap:3px}.umiCalDay{min-height:40px}.umiCalSelect select{font-size:12px}
+ .umiCalNav{gap:5px}.umiCalNav button{flex-basis:34px}
+ html body .umiCompactFooter .footerHours #umiCalendarButton{min-height:44px;font-size:11px}
+}

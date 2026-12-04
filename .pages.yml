@@ -146,7 +146,7 @@ content:
                 - {name: spicy, label: Picante}
                 - {name: extra_spicy, label: Muito picante}
   - name: booking_calendar
-    label: Calendário de reservas / Booking calendar
+    label: Calendário de funcionamento / Opening calendar
     type: file
     path: content/booking-calendar.json
     format: json
@@ -182,6 +182,22 @@ content:
               values:
                 - {name: lunch, label: Almoço / Lunch}
                 - {name: dinner, label: Jantar / Dinner}
+      - name: regular_hours
+        label: Horário habitual / Regular hours
+        type: object
+        fields:
+          - {name: lunch, label: "Almoço (HH:mm–HH:mm)", type: string, required: true}
+          - {name: dinner, label: "Jantar (HH:mm–HH:mm)", type: string, required: true}
+      - name: date_details
+        label: "Horários especiais e notas / Special hours and notes"
+        type: object
+        list: true
+        fields:
+          - {name: date, label: Data, type: date, required: true, options: {format: yyyy-MM-dd}}
+          - {name: lunch_hours, label: "Almoço (vazio = habitual)", type: string}
+          - {name: dinner_hours, label: "Jantar (vazio = habitual)", type: string}
+          - {name: note_pt, label: Nota PT, type: text}
+          - {name: note_en, label: Note EN, type: text}
   - name: special_notice
     label: Aviso especial / Holiday notice
     type: file

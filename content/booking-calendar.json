@@ -20,5 +20,10 @@
         "dinner"
       ]
     }
-  ]
+  ],
+  "regular_hours": {
+    "lunch": "12:00–15:00",
+    "dinner": "19:00–23:00"
+  },
+  "date_details": []
 }
