@@ -1536,3 +1536,29 @@ html body .umiCompactFooter .footerHours #hoursText{
 @media(max-width:560px){
   html body .umiCompactFooter .footerHours .umiHoursButton{font-size:17px!important}
 }
+
+
+/* V3 booking: keep unavailable-date feedback directly after date/time fields. */
+html body #booking #bookingStatus.bookingDateNotice{
+  grid-column:1/-1!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  color:#78552e!important;
+  font-size:13px!important;
+  line-height:1.55!important;
+}
+html body #booking #bookingStatus.bookingDateNotice:not(:empty){
+  background:#f7e0bd!important;
+  border:1px solid #cda56b!important;
+  border-left:4px solid #a87d45!important;
+  border-radius:4px!important;
+  padding:11px 13px!important;
+  font-weight:600!important;
+}
+@media(max-width:600px){
+  html body #booking #bookingStatus.bookingDateNotice:not(:empty){
+    font-size:13px!important;
+    padding:11px 12px!important;
+  }
+}
