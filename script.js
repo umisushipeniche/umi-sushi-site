@@ -133,7 +133,7 @@ const setupUmiGalleryMarquee=(()=>{
   let node=null, originals=[],cycle=0,lastTime=0,pausedUntil=0,hovered=false,touching=false,visible=false;
   let initialized=false,resizeJob=0,position=0;
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const speed=38; // pixels per second; visible but gentle on mobile
+  const speed=18; // smooth, relaxed viewing pace on desktop and mobile
   function build(){
     if(!node)return;
     const existing=[...node.children].filter(el=>!el.hasAttribute('data-marquee-copy'));
@@ -146,7 +146,8 @@ const setupUmiGalleryMarquee=(()=>{
     const gap=parseFloat(getComputedStyle(node).columnGap)||0;
     cycle=last.offsetLeft+last.offsetWidth-first.offsetLeft+gap;
     if(!Number.isFinite(cycle)||cycle<=0)return;
-    const target=Math.max(node.clientWidth+cycle,2*cycle);
+    // Allow room for manual swipes in both directions before returning to the repeating cycle.
+    const target=Math.max(node.clientWidth+2*cycle,3*cycle);
     let repetitions=0;
     while(node.scrollWidth<target&&repetitions<20){
       originals.forEach(el=>{
@@ -160,15 +161,28 @@ const setupUmiGalleryMarquee=(()=>{
     }
     node.scrollLeft=0;
     position=0;
+    lastTime=0;
   }
   function tick(now){
     if(node){
       const dt=lastTime?Math.min(now-lastTime,80):0;
-      if(cycle>0&&visible&&!document.hidden&&!motion.matches&&!hovered&&!touching&&now>=pausedUntil){
-        // Keep fractional progress in JS: iOS Safari rounds subpixel scrollLeft writes.
-        position+=dt*speed/1000;
-        if(position>=cycle)position%=cycle;
-        node.scrollLeft=position;
+      if(cycle>0){
+        if(touching||hovered||now<pausedUntil){
+          // A swipe, arrow click or inertial scrolling owns the position. Follow it
+          // instead of resuming from the old value and fighting the user's input.
+          position=node.scrollLeft;
+        }else if(visible&&!document.hidden&&!motion.matches){
+          // Each repeated copy has the same width, so modulo resets seamlessly.
+          // Crucially, normalize user scrolling too: otherwise Safari can sit at
+          // the end of the duplicated strip and appear frozen.
+          const normalized=((position%cycle)+cycle)%cycle;
+          if(Math.abs(normalized-position)>1){
+            position=normalized;
+            node.scrollLeft=position;
+          }
+          position+=dt*speed/1000;
+          node.scrollLeft=position;
+        }
       }
     }
     lastTime=now;
@@ -187,9 +201,9 @@ const setupUmiGalleryMarquee=(()=>{
       gallery.addEventListener('mouseenter',()=>{hovered=true});
       gallery.addEventListener('mouseleave',()=>{hovered=false;pausedUntil=performance.now()+1200});
     }
-    gallery.addEventListener('touchstart',()=>{touching=true},{passive:true});
-    gallery.addEventListener('touchend',()=>{touching=false;hovered=false;position=gallery.scrollLeft;pausedUntil=performance.now()+2200},{passive:true});
-    gallery.addEventListener('touchcancel',()=>{touching=false},{passive:true});
+    gallery.addEventListener('touchstart',()=>{touching=true;pausedUntil=Infinity},{passive:true});
+    gallery.addEventListener('touchend',()=>{touching=false;hovered=false;position=gallery.scrollLeft;pausedUntil=performance.now()+3200},{passive:true});
+    gallery.addEventListener('touchcancel',()=>{touching=false;position=gallery.scrollLeft;pausedUntil=performance.now()+3200},{passive:true});
     gallery.addEventListener('focusin',()=>{hovered=true});
     gallery.addEventListener('focusout',()=>{hovered=false;position=gallery.scrollLeft;pausedUntil=performance.now()+1500});
     const prev=document.getElementById('galleryPrev');
