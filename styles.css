@@ -1685,48 +1685,86 @@ html body #booking #bookingSubmitStatus.bookingSubmitStatus:empty{display:none!i
   }
 }
 
-/* V3 brand hierarchy — desktop and mobile, without a separate hero fish. */
+/* Unified UMI lockup: exactly the same geometry in the header and footer. */
 html body main#home>.hero .umiHeroFish{display:none!important}
-html body header.top>.logo{
-  display:flex!important;align-items:center!important;gap:6px!important;
+html body header.top>a.logo,
+html body .umiCompactFooter a.footerBrand{
+  --umi-lockup-logo:50px;
+  --umi-lockup-title:30px;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:9px!important;
+  width:max-content!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:auto!important;
+  text-decoration:none!important;
 }
-html body header.top>.logo img{flex:none!important}
-html body header.top>.logo .umiBrandWordmark,
-html body .umiCompactFooter .footerBrand .umiBrandWordmark{
-  display:inline-flex!important;flex-direction:column!important;
-  align-items:center!important;justify-content:center!important;
+html body header.top>a.logo{color:#302924!important}
+html body .umiCompactFooter a.footerBrand{color:#e6c78f!important}
+html body header.top>a.logo>img,
+html body .umiCompactFooter a.footerBrand>img{
+  display:block!important;
+  width:var(--umi-lockup-logo)!important;
+  height:var(--umi-lockup-logo)!important;
+  min-width:var(--umi-lockup-logo)!important;
+  max-width:var(--umi-lockup-logo)!important;
+  flex:0 0 var(--umi-lockup-logo)!important;
+  object-fit:contain!important;
+}
+html body header.top>a.logo>.umiBrandWordmark,
+html body .umiCompactFooter a.footerBrand>.umiBrandWordmark{
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
   font-family:"Cormorant Garamond",Georgia,serif!important;
-  font-weight:500!important;line-height:1!important;white-space:nowrap!important;
-  flex:none!important;
+  font-size:var(--umi-lockup-title)!important;
+  font-weight:600!important;
+  line-height:1!important;
+  letter-spacing:normal!important;
+  white-space:nowrap!important;
+  color:inherit!important;
+  text-shadow:none!important;
+  padding:0!important;
+  margin:0!important;
 }
-html body header.top>.logo .umiBrandWordmark>span{
-  font-size:26px!important;letter-spacing:.025em!important;line-height:.9!important;
+html body header.top>a.logo>.umiBrandWordmark>span,
+html body .umiCompactFooter a.footerBrand>.umiBrandWordmark>span{
+  display:block!important;
+  font:600 1em/.88 "Cormorant Garamond",Georgia,serif!important;
+  letter-spacing:.025em!important;
+  color:inherit!important;
+  padding:0!important;
+  margin:0!important;
 }
-html body header.top>.logo .umiBrandWordmark>small{
-  display:block!important;font-size:10px!important;letter-spacing:.15em!important;
-  line-height:1.15!important;margin:3px 0 0!important;font-weight:600!important;
+html body header.top>a.logo>.umiBrandWordmark>small,
+html body .umiCompactFooter a.footerBrand>.umiBrandWordmark>small{
+  display:block!important;
+  font:600 .43em/1 "Cormorant Garamond",Georgia,serif!important;
+  letter-spacing:.10em!important;
+  padding:0 0 0 .10em!important;
+  margin:2px 0 0!important;
+  color:inherit!important;
 }
-html body .umiCompactFooter .footerBrand .umiBrandWordmark>span{
-  font-size:35px!important;letter-spacing:.035em!important;line-height:.9!important;
+@media(min-width:961px){
+  html body header.top{grid-template-columns:130px minmax(0,1fr) 110px!important}
 }
-html body .umiCompactFooter .footerBrand .umiBrandWordmark>small{
-  display:block!important;font-family:inherit!important;font-size:13px!important;
-  font-weight:500!important;letter-spacing:.22em!important;line-height:1.15!important;
-  margin:4px 0 0!important;
-}
-@media(min-width:601px){
-  html body header.top{grid-template-columns:124px minmax(0,1fr) 110px!important}
-}
-@media(min-width:601px) and (max-width:900px){
+@media(min-width:601px) and (max-width:960px){
   html body header.top{grid-template-columns:110px minmax(0,1fr) 90px!important;gap:10px!important}
-  html body header.top>.logo img{width:50px!important;height:50px!important;max-width:50px!important}
+  html body header.top>a.logo,
+  html body .umiCompactFooter a.footerBrand{--umi-lockup-logo:44px;--umi-lockup-title:26px;gap:7px!important}
   html body header.top nav{gap:clamp(5px,1.3vw,12px)!important}
 }
 @media(max-width:600px){
-  html body header.top>.logo .umiBrandWordmark>span{font-size:25px!important}
-  html body header.top>.logo .umiBrandWordmark>small{font-size:10px!important}
-  html body .umiCompactFooter .footerBrand .umiBrandWordmark>span{font-size:31px!important}
-  html body .umiCompactFooter .footerBrand .umiBrandWordmark>small{font-size:12px!important}
+  html body header.top>a.logo,
+  html body .umiCompactFooter a.footerBrand{
+    --umi-lockup-logo:40px;
+    --umi-lockup-title:25px;
+    gap:7px!important;
+  }
 }
 
 /* Desktop Takeaway: separate gold divider, outlined button and bag icon.
