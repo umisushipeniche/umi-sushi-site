@@ -25,5 +25,10 @@
     "lunch": "12:00–15:00",
     "dinner": "19:00–23:00"
   },
-  "date_details": []
+  "date_details": [],
+  "holiday_monday_shift": {
+    "enabled": true,
+    "start_date": "2027-01-01",
+    "include_carnival": false
+  }
 }

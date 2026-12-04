@@ -182,6 +182,13 @@ content:
               values:
                 - {name: lunch, label: Almoço / Lunch}
                 - {name: dinner, label: Jantar / Dinner}
+      - name: holiday_monday_shift
+        label: "Transferir descanso de segunda para quarta / Move Monday rest day"
+        type: object
+        fields:
+          - {name: enabled, label: Ativar regra de feriados, type: boolean}
+          - {name: start_date, label: Aplicar a partir de, type: date, required: true, options: {format: yyyy-MM-dd}}
+          - {name: include_carnival, label: Incluir Carnaval (feriado facultativo), type: boolean}
       - name: regular_hours
         label: Horário habitual / Regular hours
         type: object

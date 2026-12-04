@@ -37,16 +37,42 @@
       if((detail.lunch||regular.lunch).end>(detail.dinner||regular.dinner).start)throw Error('Overlapping special hours');
       overrides[row.date]=detail;
     }
-    return {closed_weekdays:[...new Set(c.closed_weekdays)],open_dates:[...new Set(c.open_dates)],closed_dates:[...new Set(c.closed_dates)],closed_sessions:closures,regular,overrides};
+    const shift=c.holiday_monday_shift;
+    if(shift!=null&&(typeof shift!=='object'||typeof shift.enabled!=='boolean'||(shift.enabled&&!valid(shift.start_date))||(shift.include_carnival!=null&&typeof shift.include_carnival!=='boolean')))throw Error('Invalid holiday rest-day rule');
+    return {closed_weekdays:[...new Set(c.closed_weekdays)],open_dates:[...new Set(c.open_dates)],closed_dates:[...new Set(c.closed_dates)],closed_sessions:closures,regular,overrides,holiday_monday_shift:shift||{enabled:false}};
+  }
+  // A Monday holiday (or Tuesday holiday eve) moves the weekly rest to Wednesday.
+  // Explicit closures/openings and partial closures still take precedence.
+  const holidayCache=new Map();
+  function redDay(c,date){
+    const y=+date.slice(0,4);
+    if(!holidayCache.has(y))holidayCache.set(y,holidays(y));
+    return (holidayCache.get(y)[date]||[]).some(h=>h.type==='national'||h.type==='municipal'||(c.holiday_monday_shift.include_carnival&&h.type==='optional'));
+  }
+  function shiftedRest(c,date){
+    const rule=c.holiday_monday_shift;
+    if(!rule?.enabled||!c.closed_weekdays.includes(1)||c.closed_weekdays.includes(3))return null;
+    const weekday=stamp(date).getUTCDay();
+    if(weekday!==1&&weekday!==3)return null;
+    const monday=weekday===1?date:offset(date,-2);
+    if(monday<rule.start_date||(!redDay(c,monday)&&!redDay(c,offset(monday,1))))return null;
+    return {closed:weekday===3,kind:weekday===3?'shifted-rest':'holiday-opening'};
   }
   function day(c,date){
     if(!valid(date))return null;
-    const weeklyClosed=c.closed_weekdays.includes(stamp(date).getUTCDay());
+    const shift=shiftedRest(c,date);
+    const weeklyClosed=shift?shift.closed:c.closed_weekdays.includes(stamp(date).getUTCDay());
     const closed=c.closed_dates.includes(date)||(!c.open_dates.includes(date)&&weeklyClosed);
     const detail=c.overrides[date],closures=c.closed_sessions[date]||[];
-    const out={date,lunch:null,dinner:null,special:c.open_dates.includes(date)||c.closed_dates.includes(date)||closures.length>0||!!detail,note_pt:detail?.note_pt||'',note_en:detail?.note_en||''};
+    const out={date,lunch:null,dinner:null,special:!!shift||c.open_dates.includes(date)||c.closed_dates.includes(date)||closures.length>0||!!detail,note_pt:detail?.note_pt||'',note_en:detail?.note_en||''};
     for(const s of sessions)if(!closed&&!closures.includes(s))out[s]=detail?.[s]||c.regular[s];
     out.open=!!(out.lunch||out.dinner);out.partial=out.open&&!(out.lunch&&out.dinner);
+    if(shift&&((shift.closed&&!out.open)||(!shift.closed&&out.open))){
+      const pt=shift.closed?'Descanso semanal transferido para quarta-feira.':'Abertura excecional devido a feriado ou véspera de feriado.';
+      const en=shift.closed?'Weekly rest day moved to Wednesday.':'Special opening for a public holiday or its eve.';
+      out.note_pt=[pt,out.note_pt].filter(Boolean).join('\n');
+      out.note_en=[en,out.note_en].filter(Boolean).join('\n');
+    }
     return out;
   }
   function slots(c,date,s,configured){
@@ -92,7 +118,7 @@
     const names=weekdays.map(i=>format.format(new Date(Date.UTC(2024,0,7+i))));
     const closed=Array.from({length:7},(_,i)=>(i+1)%7).filter(i=>c.closed_weekdays.includes(i)).map(i=>format.format(new Date(Date.UTC(2024,0,7+i))));
     const normal=weekdays.join(',')==='2,3,4,5,6,0'?(en?'Tuesday to Sunday':'Terça-feira a domingo'):(names.join(', ')||(en?'No regular opening days':'Sem dias de abertura habitual'));
-    return normal+': '+c.regular.lunch.start+'–'+c.regular.lunch.end+' / '+c.regular.dinner.start+'–'+c.regular.dinner.end+'.'+(closed.length?'\n'+(en?'Closed: ':'Encerrado: ')+closed.join(', ')+'.':'')+'\n'+(en?'Except on special dates.':'Exceto em datas especiais.');
+    return normal+': '+c.regular.lunch.start+'–'+c.regular.lunch.end+' / '+c.regular.dinner.start+'–'+c.regular.dinner.end+'.'+(closed.length?'\n'+(en?'Closed: ':'Encerrado: ')+closed.join(', ')+'.':'')+'\n'+(c.holiday_monday_shift?.enabled&&c.closed_weekdays.includes(1)&&!c.closed_weekdays.includes(3)?(en?'If Monday is a public holiday or its eve, we close on Wednesday instead.':'Se segunda-feira for feriado ou véspera de feriado, encerramos na quarta-feira.'):(en?'Except on special dates.':'Exceto em datas especiais.'));
   }
   root.UMIOpeningCalendar=Object.freeze({normalize,day,slots,holidays,today,regularText,dateKey,valid,easter});
 })(globalThis);
