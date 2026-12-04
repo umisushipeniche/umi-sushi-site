@@ -1454,3 +1454,44 @@ html body .umiContactOverlay #contact .umiContactSubmit button{
     opacity:1!important;
   }
 }
+
+
+/* V3 Horário: accessible footer entry, replacing expanded opening-hours text. */
+html body .umiCompactFooter .footerHours{
+  display:flex!important;
+  align-items:flex-start!important;
+  gap:0!important;
+}
+html body .umiCompactFooter .umiHoursButton{
+  display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:10px!important;
+  width:auto!important;min-height:44px!important;
+  margin:0!important;padding:5px 0!important;
+  border:0!important;background:transparent!important;
+  box-shadow:none!important;border-radius:0!important;
+  color:var(--umi-footer-gold,#d5b06b)!important;
+  font:600 16px/1.35 "DM Sans",Arial,sans-serif!important;
+  text-align:left!important;cursor:pointer!important;
+}
+html body .umiCompactFooter .umiHoursButton .footerIcon{
+  font-size:24px!important;line-height:1!important;flex:none!important;
+  color:inherit!important;
+}
+html body .umiCompactFooter .umiHoursButton .umiHoursChevron{
+  font-size:13px!important;font-weight:400!important;opacity:.85!important;
+  color:inherit!important;
+}
+html body .umiCompactFooter .umiHoursButton:hover,
+html body .umiCompactFooter .umiHoursButton:focus-visible{
+  color:#f1d29e!important;
+}
+html body .umiCompactFooter .umiHoursButton:focus-visible{
+  outline:2px solid #d5b06b!important;outline-offset:3px!important;
+}
+html body .umiCompactFooter #hoursText[hidden]{display:none!important}
+@media(max-width:560px){
+  html body .umiCompactFooter .umiHoursButton{
+    font-size:17px!important;
+    padding:4px 0!important;
+  }
+}
