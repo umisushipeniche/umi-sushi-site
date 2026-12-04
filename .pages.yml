@@ -1,3 +1,6 @@
+settings:
+  content:
+    merge: true
 media:
   input: assets
   output: /assets
@@ -16,7 +19,7 @@ content:
       - {name: maps_url, label: Google Maps URL, type: string}
       - {name: instagram_url, label: Instagram URL, type: string}
       - {name: facebook_url, label: Facebook URL, type: string}
-      - {name: hero_image, label: Foto principal, type: image}
+      - {name: hero_image, label: 'Foto principal / Homepage (WebP recomendado)', type: image}
       - {name: tasting_image, label: Foto Menu Tasting, type: image}
       - name: featured_menu
         label: Fotos em destaque do Menu
@@ -25,6 +28,8 @@ content:
         fields:
           - {name: title_pt, label: Título PT, type: string}
           - {name: title_en, label: Title EN, type: string}
+          - {name: description_pt, label: Descrição PT, type: text}
+          - {name: description_en, label: Description EN, type: text}
           - {name: image, label: Foto, type: image}
       - {name: hero_title_pt, label: Título PT, type: string}
       - {name: hero_title_en, label: Title EN, type: string}
@@ -83,3 +88,112 @@ content:
           - {name: image, label: Foto, type: image}
           - {name: fallback_image, label: Foto alternativa (quando a imagem externa falha), type: image}
           - {name: reference_image_url, label: URL da foto original (referência), type: string}
+          - name: allergens
+            label: Alergénios confirmados / Confirmed allergens
+            type: select
+            options:
+              multiple: true
+              values:
+                - {name: gluten, label: "Glúten / Gluten"}
+                - {name: crustaceans, label: "Crustáceos / Crustaceans"}
+                - {name: eggs, label: "Ovos / Eggs"}
+                - {name: fish, label: "Peixe / Fish"}
+                - {name: peanuts, label: "Amendoins / Peanuts"}
+                - {name: soy, label: "Soja / Soy"}
+                - {name: milk, label: "Leite / Milk"}
+                - {name: nuts, label: "Frutos de casca rija / Tree nuts"}
+                - {name: celery, label: "Aipo / Celery"}
+                - {name: mustard, label: "Mostarda / Mustard"}
+                - {name: sesame, label: "Sésamo / Sesame"}
+                - {name: sulphites, label: "Sulfitos / Sulphites"}
+                - {name: lupin, label: "Tremoço / Lupin"}
+                - {name: molluscs, label: "Moluscos / Molluscs"}
+          - name: allergen_candidates
+            label: Alergénios candidatos (não publicados)
+            type: select
+            options:
+              multiple: true
+              values:
+                - {name: gluten, label: "Glúten / Gluten"}
+                - {name: crustaceans, label: "Crustáceos / Crustaceans"}
+                - {name: eggs, label: "Ovos / Eggs"}
+                - {name: fish, label: "Peixe / Fish"}
+                - {name: peanuts, label: "Amendoins / Peanuts"}
+                - {name: soy, label: "Soja / Soy"}
+                - {name: milk, label: "Leite / Milk"}
+                - {name: nuts, label: "Frutos de casca rija / Tree nuts"}
+                - {name: celery, label: "Aipo / Celery"}
+                - {name: mustard, label: "Mostarda / Mustard"}
+                - {name: sesame, label: "Sésamo / Sesame"}
+                - {name: sulphites, label: "Sulfitos / Sulphites"}
+                - {name: lupin, label: "Tremoço / Lupin"}
+                - {name: molluscs, label: "Moluscos / Molluscs"}
+          - name: allergen_review_status
+            label: Estado da revisão
+            type: select
+            options:
+              values:
+                - {name: pending, label: Por confirmar}
+                - {name: confirmed, label: Confirmado pela equipa}
+          - {name: allergen_reviewed_at, label: Data da revisão (ISO), type: string}
+          - {name: vegetarian, label: Vegetariano, type: boolean}
+          - name: spicy_level
+            label: Nível de picante
+            type: select
+            options:
+              values:
+                - {name: mild, label: Suave}
+                - {name: spicy, label: Picante}
+                - {name: extra_spicy, label: Muito picante}
+  - name: booking_calendar
+    label: Calendário de reservas / Booking calendar
+    type: file
+    path: content/booking-calendar.json
+    format: json
+    fields:
+      - name: closed_weekdays
+        label: Dias da semana fechados (0 domingo, 1 segunda, 6 sábado)
+        type: number
+        list: true
+        options: {min: 0, max: 6}
+      - name: open_dates
+        label: Datas de abertura excecional
+        type: date
+        list: true
+        options: {format: yyyy-MM-dd}
+      - name: closed_dates
+        label: Datas de encerramento
+        type: date
+        list: true
+        options: {format: yyyy-MM-dd}
+      - name: closed_sessions
+        label: Encerramento parcial (almoço ou jantar)
+        type: object
+        list: true
+        fields:
+          - {name: date, label: Data, type: date, required: true, options: {format: yyyy-MM-dd}}
+          - name: sessions
+            label: Serviços encerrados
+            type: select
+            required: true
+            options:
+              multiple: true
+              min: 1
+              values:
+                - {name: lunch, label: Almoço / Lunch}
+                - {name: dinner, label: Jantar / Dinner}
+  - name: special_notice
+    label: Aviso especial / Holiday notice
+    type: file
+    path: content/popup.json
+    format: json
+    fields:
+      - {name: enabled, label: Ativo, type: boolean}
+      - {name: id, label: Identificador, type: string}
+      - {name: start_date, label: Início, type: date, options: {format: yyyy-MM-dd}}
+      - {name: end_date, label: Fim (inclusive), type: date, options: {format: yyyy-MM-dd}}
+      - {name: title_pt, label: Título PT, type: string}
+      - {name: title_en, label: Title EN, type: string}
+      - {name: image, label: Cartaz, type: image}
+      - {name: image_alt_pt, label: Descrição acessível PT, type: string}
+      - {name: image_alt_en, label: Accessible description EN, type: string}

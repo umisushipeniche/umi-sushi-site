@@ -13,9 +13,12 @@
     "2026-12-09",
     "2026-12-25"
   ],
-  "closed_sessions": {
-    "2026-12-24": [
-      "dinner"
-    ]
-  }
+  "closed_sessions": [
+    {
+      "date": "2026-12-24",
+      "sessions": [
+        "dinner"
+      ]
+    }
+  ]
 }

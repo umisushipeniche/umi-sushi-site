@@ -41,7 +41,7 @@
     }
   }
   function displayPoster(){
-    const path=cfg?.image;
+    const path=typeof cfg?.image==='string'?cfg.image.replace(/^\//,''):'';
     if(!isActive(cfg)||typeof path!=='string'||!/^assets\/[a-z0-9/_-]+\.(?:webp|png|jpe?g)$/i.test(path)){
       special.hidden=true;
       return;

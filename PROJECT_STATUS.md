@@ -1,0 +1,33 @@
+# UMI SUSHI PENICHE — 项目交接记录
+
+更新：2026-12-04；本次只更新 test-v3。正式分支 main 基准 e3a94b21c8e9e6158f37f8667b77feaa8bbe4897（未修改）。本次开发基于 test-v3 89d23af69a545195017441f5c7641a800f784636。
+
+## 架构与入口
+- 官网：https://umisushipeniche.pt/；GitHub：https://github.com/umisushipeniche/umi-sushi-site
+- Cloudflare Workers + 静态 HTML/CSS/JS + JSON；Pages CMS：https://app.pagescms.org/
+- main 正式，test-v3 测试；正式更新前先备份、检查差异和实际预览。不要无审查合并全部测试提交。
+- index.html 首页；menu.html 堂食菜单；script.js 首页/预约；popup.js 营业公告；src/worker.js 后端。
+- content/site.json：127 道菜、16 类、9 张环境相册，127 道菜的过敏原记录已标为 confirmed（并非独立食品安全认证）。assets/dishes/、assets/ambiente/、assets/icons/、assets/popup/。
+- PT/EN 双语、黑金视觉、移动端优先；保留现有鱼形品牌、图片构图与预约流程。
+- /takeaway：Worker 302 至 ComPop，环境变量 TAKEAWAY_REDIRECT_URL 可覆盖；未来切换自建点餐仍保留此入口。
+- /api/contact：Resend（配置 RESEND_API_KEY / CONTACT_FROM_EMAIL）；/api/event：匿名 Analytics Engine。密钥只放 Cloudflare，不放公开仓库。
+- SEO：title、description、canonical、OG、Restaurant/WebSite JSON-LD、robots、sitemap 已有；Search Console 实际收录需另查。
+
+## 2026-12-04 改动
+- Pages CMS：补齐菜品过敏原、候选、审核状态/时间、素食、辣度、特色菜单描述字段；启用未管理字段合并保护。更改配方后须由餐厅重新审核，不自动推断过敏原。
+- 新增可视化营业日历和节日公告配置。closed_sessions 改为可编辑列表，读取兼容旧对象，保持既有日期/时段；非法配置禁止预约。
+- 首页 hero_image 以 CMS 为准，默认保留 assets/umi-home-desktop.webp；Worker 在首页 HTML 返回前同步 preload、img 与首页 OG，浏览器失败时依次回退默认 WebP / 原 PNG。自定义图片建议使用 WebP、无空格英文文件名。仅首页 GET 进入 Worker，需观察额外调用与性能；菜单 OG 保持原配置。
+- 公告仍按 test-v3 点击页脚 Horário 展开，不恢复自动弹窗。
+- 本次不改正式分支、不提交真实预约、不启用数据库或新的客户资料采集。预约 V2 见 docs/reservation-v2.md 和 docs/reservation-v2-schema.sql。
+
+## 测试 / 发布清单
+1. 在 Pages CMS 选择 test-v3，刷新配置；保存一个测试字段后确认所有菜品、图片、过敏原数组、审核状态不被删除。不要用真实菜品做错误过敏原测试。
+2. 检查 12/7、12/9、12/24 午晚餐、12/25 和 12/28，关闭优先；空列表必须保持 []。
+3. 测试 /assets 与 assets 路径、替换 WebP 后首页 preload 和 img 一致、图片 404 回退；检查 iPhone/Android/桌面与 LCP。
+4. 检查 Horário 公告、日期与两种语言，现有外卖、联系、预约及 SEO 无回归。
+5. 完成实际预览及 CMS 保存验证后备份 main，再选择性发布。当前未核实云端部署或 CMS 保存往返。
+
+## 后续
+- 建立私有 D1 预约库、桌位/时段容量配置、受保护的员工后台；先人工确认，后评估自动确认。
+- 真实容量、桌型、翻台时间、通知与数据保留规则待餐厅确认。
+- 后续每次开发记录日期、分支、commit、改变、测试、上线状态与回滚点。不要在公开仓库提交客户资料、密钥或敏感运营数据。
