@@ -1728,3 +1728,43 @@ html body .umiCompactFooter .footerBrand .umiBrandWordmark>small{
   html body .umiCompactFooter .footerBrand .umiBrandWordmark>span{font-size:31px!important}
   html body .umiCompactFooter .footerBrand .umiBrandWordmark>small{font-size:12px!important}
 }
+
+/* Desktop Takeaway: separate gold divider, outlined button and bag icon.
+   Keep the current light header palette and mobile menu unchanged. */
+@media(min-width:601px){
+  html body header.top nav#umiMobileNav > a#headerTakeaway{
+    position:relative!important;
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    flex:none!important;gap:8px!important;
+    margin-left:clamp(10px,1.5vw,24px)!important;
+    padding:9px clamp(10px,1.15vw,16px)!important;
+    min-height:39px!important;
+    border:1px solid #bf985b!important;border-radius:5px!important;
+    background:transparent!important;
+    color:#302924!important;font-weight:600!important;
+    text-decoration:none!important;white-space:nowrap!important;
+  }
+  html body header.top nav#umiMobileNav > a#headerTakeaway::before{
+    content:""!important;display:block!important;position:absolute!important;
+    left:calc(-1 * clamp(11px,1.5vw,24px))!important;
+    top:5px!important;bottom:5px!important;width:1px!important;
+    background:#bf985b!important;pointer-events:none!important;
+  }
+  html body header.top nav#umiMobileNav > a#headerTakeaway > svg.umiTakeawayIcon{
+    display:block!important;width:17px!important;height:17px!important;
+    flex:none!important;color:#a87d45!important;stroke:currentColor!important;
+  }
+  html body header.top nav#umiMobileNav > a#headerTakeaway:hover,
+  html body header.top nav#umiMobileNav > a#headerTakeaway:focus-visible{
+    background:rgba(191,152,91,.12)!important;
+    border-color:#a87d45!important;text-decoration:none!important;
+  }
+}
+@media(min-width:601px) and (max-width:800px){
+  html body header.top nav#umiMobileNav > a#headerTakeaway{
+    gap:5px!important;margin-left:8px!important;padding:7px 8px!important;
+    min-height:35px!important;
+  }
+  html body header.top nav#umiMobileNav > a#headerTakeaway::before{left:-8px!important}
+  html body header.top nav#umiMobileNav > a#headerTakeaway > svg.umiTakeawayIcon{width:14px!important;height:14px!important}
+}
