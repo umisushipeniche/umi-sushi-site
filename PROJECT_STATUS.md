@@ -8,7 +8,7 @@
 - main 正式，test-v3 测试；正式更新前先备份、检查差异和实际预览。不要无审查合并全部测试提交。
 - index.html 首页；menu.html 堂食菜单；script.js 首页/预约；popup.js 营业公告；src/worker.js 后端。
 - content/site.json：127 道菜、16 类、9 张环境相册，127 道菜的过敏原记录已标为 confirmed（并非独立食品安全认证）。assets/dishes/、assets/ambiente/、assets/icons/、assets/popup/。
-- PT/EN 双语、黑金视觉、移动端优先；保留现有鱼形品牌、图片构图与预约流程。
+- PT/EN 双语、黑金视觉、移动端优先；保留圆形官方 Logo、图片构图与预约流程；首页首屏纯文字品牌，不另显示鱼图。
 - /takeaway：Worker 302 至 ComPop，环境变量 TAKEAWAY_REDIRECT_URL 可覆盖；未来切换自建点餐仍保留此入口。
 - /api/contact：Resend（配置 RESEND_API_KEY / CONTACT_FROM_EMAIL）；/api/event：匿名 Analytics Engine。密钥只放 Cloudflare，不放公开仓库。
 - SEO：title、description、canonical、OG、Restaurant/WebSite JSON-LD、robots、sitemap 已有；Search Console 实际收录需另查。
@@ -32,3 +32,8 @@
 - 【新增需求 / 后期研究】UMI 客户关系管理（CRM）及客户运营：更好地收集客户信息，并用于复购、会员、优惠活动、客户分析和沟通。具体功能、工具选型、开发时间待确认；优先减少员工重复录入。建议研究自愿扫码登记、客户自主订阅、去重与授权记录、分群及活动效果统计；区分预约/订单必要数据与营销许可，不默认将现有客户联系方式加入营销名单。客户资料仅存私有受控系统，禁止放入公开 GitHub、Pages CMS 或匿名统计；提供撤回订阅、删除及访问权限控制。此项仅记录需求和建议，不启用采集或营销发送。
 - 当前优先完善官网、CMS、手机体验、性能及 SEO，验证测试分支后再考虑正式发布。
 - 后续每次开发记录日期、分支、commit、改变、测试、上线状态与回滚点。不要在公开仓库提交客户资料、密钥或敏感运营数据。
+
+## 2026-12-04 品牌视觉调整（用户确认）
+- test-v3 首页 Hero 从 HTML 移除独立鱼 SVG，桌面和移动端均不显示；保留语义 H1、UMI/SUSHI/PENICHE 和照片、按钮及原移动端字号。
+- 页头、页脚保留圆形官方 Logo；旁边品牌文字 UMI 大、SUSHI 小，桌面/移动端同步。页头原本只有圆形 Logo，此次新增文字并调整导航网格宽度。
+- 刷新样式缓存版本 umi-brand-no-fish-20261204。仅修改 index.html、styles.css 和交接记录；待实际预览核对各屏幕宽度，main 不改。
