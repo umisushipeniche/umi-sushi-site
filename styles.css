@@ -1657,3 +1657,30 @@ html body #booking #bookingSubmitStatus.bookingSubmitStatus:empty{display:none!i
     box-sizing:border-box!important;
   }
 }
+
+
+/* V3 mobile dropdown: highlight Takeaway with a restrained gold outline. */
+@media(max-width:600px){
+  html body header.top nav#umiMobileNav > a#headerTakeaway{
+    display:inline-flex!important;
+    justify-self:start!important;
+    width:auto!important;
+    min-width:154px!important;
+    max-width:calc(100% - 16px)!important;
+    min-height:44px!important;
+    padding:11px 18px!important;
+    margin:5px 0 8px 8px!important;
+    border:1.5px solid #bf985b!important;
+    border-radius:5px!important;
+    background:rgba(191,152,91,.055)!important;
+    box-shadow:none!important;
+    color:#302924!important;
+    text-align:left!important;
+    text-decoration:none!important;
+  }
+  html body header.top nav#umiMobileNav > a#headerTakeaway:hover,
+  html body header.top nav#umiMobileNav > a#headerTakeaway:focus-visible{
+    background:rgba(191,152,91,.15)!important;
+    border-color:#a87d45!important;
+  }
+}
