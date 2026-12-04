@@ -1437,3 +1437,20 @@ html body .umiContactOverlay #contact .umiContactSubmit button{
     text-transform:uppercase!important;
   }
 }
+
+
+/* V3 2026-12-04: same mobile font size and spacing for every expanded navigation item. */
+@media(max-width:600px){
+  html body header.top nav#umiMobileNav > a,
+  html body header.top nav#umiMobileNav > a#headerTakeaway,
+  html body header.top nav#umiMobileNav > a#headerTakeaway > span{
+    font-family:"DM Sans",Arial,sans-serif!important;
+    font-size:12px!important;
+    font-weight:500!important;
+    letter-spacing:.11em!important;
+    line-height:1.4!important;
+    color:#302924!important;
+    text-transform:uppercase!important;
+    opacity:1!important;
+  }
+}
