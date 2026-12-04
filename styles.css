@@ -1495,3 +1495,44 @@ html body .umiCompactFooter #hoursText[hidden]{display:none!important}
     padding:4px 0!important;
   }
 }
+
+
+/* V3 Horário: restore original footer text outside; only the heading opens details. */
+html body .umiCompactFooter .footerHours{
+  display:flex!important;
+  align-items:flex-start!important;
+  gap:10px!important;
+}
+html body .umiCompactFooter .footerHours>.footerIcon{
+  flex:none!important;
+  color:var(--umi-footer-gold,#d5b06b)!important;
+  font-size:26px!important;
+  line-height:1!important;
+}
+html body .umiCompactFooter .footerHours>span:last-child{
+  display:flex!important;
+  min-width:0!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+}
+html body .umiCompactFooter .footerHours .umiHoursButton{
+  display:inline-flex!important;
+  align-items:center!important;
+  min-height:0!important;
+  padding:0!important;
+  margin:0 0 3px!important;
+  background:transparent!important;
+  border:0!important;
+  color:var(--umi-footer-gold,#d5b06b)!important;
+  font-size:14px!important;
+  font-weight:600!important;
+  line-height:1.35!important;
+}
+html body .umiCompactFooter .footerHours #hoursText{
+  display:block!important;
+  white-space:pre-line!important;
+  color:#f3eee7!important;
+}
+@media(max-width:560px){
+  html body .umiCompactFooter .footerHours .umiHoursButton{font-size:17px!important}
+}
