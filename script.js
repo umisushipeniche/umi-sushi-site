@@ -131,7 +131,7 @@ $('lang').onclick=()=>{lang=lang==='pt'?'en':'pt';localStorage.setItem('umi-lang
    Original image data is left untouched; duplicates are visual-only and aria-hidden. */
 const setupUmiGalleryMarquee=(()=>{
   let node=null, originals=[],cycle=0,lastTime=0,pausedUntil=0,hovered=false,touching=false,visible=false;
-  let initialized=false,resizeJob=0,position=0;
+  let initialized=false,resizeJob=0,position=0,manualStopped=false;
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
   const speed=18; // smooth, relaxed viewing pace on desktop and mobile
   function build(){
@@ -167,7 +167,10 @@ const setupUmiGalleryMarquee=(()=>{
     if(node){
       const dt=lastTime?Math.min(now-lastTime,80):0;
       if(cycle>0){
-        if(touching||hovered||now<pausedUntil){
+        if(manualStopped){
+          // Once a visitor takes control, never restart automatic motion this page load.
+          position=node.scrollLeft;
+        }else if(touching||hovered||now<pausedUntil){
           // A swipe, arrow click or inertial scrolling owns the position. Follow it
           // instead of resuming from the old value and fighting the user's input.
           position=node.scrollLeft;
@@ -201,16 +204,19 @@ const setupUmiGalleryMarquee=(()=>{
       gallery.addEventListener('mouseenter',()=>{hovered=true});
       gallery.addEventListener('mouseleave',()=>{hovered=false;pausedUntil=performance.now()+1200});
     }
-    gallery.addEventListener('touchstart',()=>{touching=true;pausedUntil=Infinity},{passive:true});
-    gallery.addEventListener('touchend',()=>{touching=false;hovered=false;position=gallery.scrollLeft;pausedUntil=performance.now()+3200},{passive:true});
-    gallery.addEventListener('touchcancel',()=>{touching=false;position=gallery.scrollLeft;pausedUntil=performance.now()+3200},{passive:true});
+    gallery.addEventListener('touchstart',()=>{manualStopped=true;touching=true;pausedUntil=Infinity},{passive:true});
+    gallery.addEventListener('touchend',()=>{touching=false;hovered=false;position=gallery.scrollLeft},{passive:true});
+    gallery.addEventListener('touchcancel',()=>{touching=false;position=gallery.scrollLeft},{passive:true});
+    gallery.addEventListener('wheel',()=>{manualStopped=true},{passive:true});
+    gallery.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse'||event.pointerType==='pen')manualStopped=true},{passive:true});
     gallery.addEventListener('focusin',()=>{hovered=true});
     gallery.addEventListener('focusout',()=>{hovered=false;position=gallery.scrollLeft;pausedUntil=performance.now()+1500});
     const prev=document.getElementById('galleryPrev');
     const next=document.getElementById('galleryNext');
     for(const button of [prev,next])if(button){
       button.addEventListener('click',()=>{
-        pausedUntil=performance.now()+4000;
+        manualStopped=true;
+        pausedUntil=Infinity;
         if(button===prev&&cycle>0&&gallery.scrollLeft<gallery.clientWidth){
           gallery.scrollLeft+=cycle;
         }
@@ -220,7 +226,12 @@ const setupUmiGalleryMarquee=(()=>{
     }
     window.addEventListener('resize',()=>{
       clearTimeout(resizeJob);
-      resizeJob=setTimeout(()=>{build();pausedUntil=performance.now()+1200},180);
+      resizeJob=setTimeout(()=>{
+        const previous=node?.scrollLeft||0;
+        build();
+        if(manualStopped&&node){node.scrollLeft=previous;position=node.scrollLeft}
+        else pausedUntil=performance.now()+1200;
+      },180);
     });
     if(!motion.matches)requestAnimationFrame(tick);
     else motion.addEventListener('change',()=>{build();requestAnimationFrame(tick)},{once:true});
