@@ -111,13 +111,19 @@
     const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
     return p.year+'-'+p.month+'-'+p.day;
   }
-  function regularText(c,lang){
+  function regularText(c,lang,compact=false){
     const en=lang==='en',locale=en?'en-GB':'pt-PT';
     const weekdays=Array.from({length:7},(_,i)=>(i+1)%7).filter(i=>!c.closed_weekdays.includes(i));
     const format=new Intl.DateTimeFormat(locale,{weekday:'long',timeZone:'UTC'});
     const names=weekdays.map(i=>format.format(new Date(Date.UTC(2024,0,7+i))));
     const closed=Array.from({length:7},(_,i)=>(i+1)%7).filter(i=>c.closed_weekdays.includes(i)).map(i=>format.format(new Date(Date.UTC(2024,0,7+i))));
     const normal=weekdays.join(',')==='2,3,4,5,6,0'?(en?'Tuesday to Sunday':'Terça-feira a domingo'):(names.join(', ')||(en?'No regular opening days':'Sem dias de abertura habitual'));
+    if(compact){
+      const time=v=>en?v:v.replace(/:00$/,'h').replace(':','h');
+      const interval=r=>time(r.start)+'–'+time(r.end);
+      const closedText=closed.length===1&&c.closed_weekdays.includes(1)?(en?'Closed on Mondays.':'Encerrado à segunda-feira.'):(closed.length?(en?'Closed: ':'Encerrado: ')+closed.join(', ')+'. ':'');
+      return normal+': '+interval(c.regular.lunch)+(en?' and ':' e ')+interval(c.regular.dinner)+'.\n'+(closedText?closedText.trim()+' ':'')+(en?'Except on special dates.':'Exceto em datas especiais.');
+    }
     return normal+': '+c.regular.lunch.start+'–'+c.regular.lunch.end+' / '+c.regular.dinner.start+'–'+c.regular.dinner.end+'.'+(closed.length?'\n'+(en?'Closed: ':'Encerrado: ')+closed.join(', ')+'.':'')+'\n'+(c.holiday_monday_shift?.enabled&&c.closed_weekdays.includes(1)&&!c.closed_weekdays.includes(3)?(en?'If Monday is a public holiday or its eve, we close on Wednesday instead.':'Se segunda-feira for feriado ou véspera de feriado, encerramos na quarta-feira.'):(en?'Except on special dates.':'Exceto em datas especiais.'));
   }
   root.UMIOpeningCalendar=Object.freeze({normalize,day,slots,holidays,today,regularText,dateKey,valid,easter});
