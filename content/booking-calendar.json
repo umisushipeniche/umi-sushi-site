@@ -6,12 +6,14 @@
     "2026-11-30",
     "2026-12-07",
     "2026-12-21",
-    "2026-12-28"
+    "2026-12-28",
+    "2027-03-08"
   ],
   "closed_dates": [
     "2026-12-02",
     "2026-12-09",
-    "2026-12-25"
+    "2026-12-25",
+    "2027-03-10"
   ],
   "closed_sessions": [
     {
@@ -25,7 +27,18 @@
     "lunch": "12:00–15:00",
     "dinner": "19:00–23:00"
   },
-  "date_details": [],
+  "date_details": [
+    {
+      "date": "2027-03-08",
+      "note_pt": "Abertura excecional no Dia da Mulher.",
+      "note_en": "Special opening for International Women's Day."
+    },
+    {
+      "date": "2027-03-10",
+      "note_pt": "Descanso semanal transferido devido ao Dia da Mulher.",
+      "note_en": "Weekly rest day moved due to International Women's Day."
+    }
+  ],
   "holiday_monday_shift": {
     "enabled": true,
     "start_date": "2027-01-01",

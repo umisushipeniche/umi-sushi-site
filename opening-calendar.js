@@ -111,7 +111,7 @@
     const august=new Date(Date.UTC(y,7,1));const firstSunday=1+(7-august.getUTCDay())%7;
     fixed(8,firstSunday+1,'Feriado Municipal de Peniche — Nossa Senhora da Boa Viagem','Peniche municipal holiday — Nossa Senhora da Boa Viagem','municipal');
     add(offset(pascoa,-47),'Carnaval','Carnival','optional');
-    fixed(1,6,'Dia de Reis','Epiphany','occasion');fixed(2,14,'Dia dos Namorados','Valentine’s Day','occasion');fixed(3,19,'Dia do Pai','Father’s Day','occasion');
+    fixed(1,6,'Dia de Reis','Epiphany','occasion');fixed(2,14,'Dia dos Namorados','Valentine’s Day','occasion');fixed(3,8,'Dia Internacional da Mulher','International Women’s Day','occasion');fixed(3,19,'Dia do Pai','Father’s Day','occasion');
     const may=new Date(Date.UTC(y,4,1));fixed(5,1+(7-may.getUTCDay())%7,'Dia da Mãe','Mother’s Day','occasion');
     fixed(12,24,'Véspera de Natal','Christmas Eve','occasion');fixed(12,31,'Véspera de Ano Novo','New Year’s Eve','occasion');
     return result;
