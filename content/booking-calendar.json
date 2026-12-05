@@ -29,6 +29,12 @@
   "holiday_monday_shift": {
     "enabled": true,
     "start_date": "2027-01-01",
-    "include_carnival": false
-  }
+    "include_carnival": true
+  },
+  "daily_open_periods": [
+    {
+      "start_date": "2027-07-01",
+      "end_date": "2027-08-31"
+    }
+  ]
 }

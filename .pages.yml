@@ -183,6 +183,13 @@ content:
               values:
                 - {name: lunch, label: Almoço / Lunch}
                 - {name: dinner, label: Jantar / Dinner}
+      - name: daily_open_periods
+        label: Períodos abertos todos os dias / Daily opening periods
+        type: object
+        list: true
+        fields:
+          - {name: start_date, label: Início, type: date, required: true, options: {format: yyyy-MM-dd}}
+          - {name: end_date, label: Fim (inclusive), type: date, required: true, options: {format: yyyy-MM-dd}}
       - name: holiday_monday_shift
         label: "Transferir descanso de segunda para quarta / Move Monday rest day"
         type: object
