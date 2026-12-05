@@ -49,7 +49,8 @@ content:
       - {name: tasting_weekend_dinner_adult, label: "Fim de semana jantar adulto (€)", type: string}
       - {name: tasting_weekend_lunch_child, label: "Fim de semana almoço criança (€)", type: string}
       - {name: tasting_weekend_dinner_child, label: "Fim de semana jantar criança (€)", type: string}
-      - {name: tasting_child_height, label: "Altura criança (cm)", type: string}
+      - {name: tasting_child_height, label: "Altura criança — preço especial (cm)", type: string}
+      - {name: tasting_free_height, label: "Altura inferior a — grátis (cm)", type: string, required: true}
       - {name: tasting_notice_pt, label: "Notas preços PT", type: text}
       - {name: tasting_notice_en, label: "Price notes EN", type: text}
       - name: lunch_times

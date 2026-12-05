@@ -1858,3 +1858,41 @@ html body .umiCompactFooter a.footerBrand>.umiBrandWordmark>small{
     outline:2px solid #a87d45!important;outline-offset:2px!important;
   }
 }
+
+/* V3 compact price sheet: stacked day groups, two meal columns, repeated height rules. */
+html body #priceDialog.umiPriceOverlay{box-sizing:border-box;padding:10px;overflow:hidden}
+html body #priceDialog .umiPriceDialog{box-sizing:border-box;width:min(540px,100%)!important;max-width:100%;min-width:0;max-height:calc(100vh - 20px)!important;max-height:calc(100dvh - 20px)!important;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+html body #priceDialog .umiPriceContent{box-sizing:border-box;width:100%;min-width:0;padding:24px 20px 16px!important;text-align:center}
+html body #priceDialog .umiPriceContent .eyebrow{display:block;font-size:10px;letter-spacing:.13em;padding:0 25px}
+html body #priceDialog .umiPriceContent h2{font-size:clamp(29px,6.5vw,43px)!important;line-height:1.04;margin:6px 0 3px!important}
+html body #priceDialog #priceDialogIntro{font-size:12px;line-height:1.35;margin:0 0 12px!important;color:#e5d7c4}
+html body #priceDialog .umiPriceClose{width:36px;height:36px;right:7px;top:7px;z-index:2;touch-action:manipulation}
+html body #priceDialog #tastingPrices{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;width:100%;min-width:0}
+#tastingPrices .umiRateGroup{box-sizing:border-box;min-width:0;padding:9px 10px 10px;border:1px solid #98774c;border-radius:9px;background:rgba(24,19,15,.76)}
+#tastingPrices .umiRateGroupTitle{margin:0 0 6px;font:600 19px/1.15 "Cormorant Garamond",Georgia,serif;color:#f0d39d}
+#tastingPrices .umiRateGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#tastingPrices .umiRateMeal{min-width:0;display:grid;gap:5px}
+#tastingPrices .umiRateMealTitle{color:#d8b578;font:600 12px/1.25 "DM Sans",Arial,sans-serif;letter-spacing:.04em;margin:0 0 3px}
+#tastingPrices .umiRateAdult,#tastingPrices .umiRateChild{box-sizing:border-box;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}
+#tastingPrices .umiRateChild{background:rgba(181,141,83,.12);border-radius:6px;padding:7px 3px}
+#tastingPrices .umiRateLabel{color:#f3e8d9;font:500 12px/1.2 "DM Sans",Arial,sans-serif;text-align:center;overflow-wrap:normal}
+#tastingPrices .umiRateHeight{color:#f0d39d;font:600 11px/1.25 "DM Sans",Arial,sans-serif;white-space:normal}
+#tastingPrices .umiRateAmount{display:block;color:#fff4e1;font:600 25px/1.1 "Cormorant Garamond",Georgia,serif;white-space:nowrap;letter-spacing:0;font-variant-numeric:lining-nums tabular-nums}
+#tastingPrices .umiRateChild .umiRateAmount{color:#f0d39d}
+#tastingPrices .umiRateWeekend{align-items:stretch}
+#tastingPrices .umiRateFree{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border:1px solid #98774c;border-radius:7px;background:rgba(181,141,83,.18);text-align:left}
+#tastingPrices .umiRateFreeCopy{display:flex;flex-direction:column;gap:2px;min-width:0}
+#tastingPrices .umiRateFreeAmount{color:#f0d39d;font:600 19px/1.1 "DM Sans",Arial,sans-serif;white-space:nowrap}
+#tastingPrices .umiRateRules{display:grid;gap:4px;color:#e5d7c4;font:12px/1.35 "DM Sans",Arial,sans-serif;text-align:center}
+#tastingPrices .umiRateRules p{margin:0}
+#tastingPrices .umiRateHeightRule{color:#f0d39d}
+@media(max-width:480px){
+ html body #priceDialog .umiPriceContent{padding:27px 10px 12px!important}
+ #tastingPrices .umiRateGroup{padding:8px 7px}
+ #tastingPrices .umiRateGroupTitle{font-size:18px}
+ #tastingPrices .umiRateGrid{gap:5px}
+ #tastingPrices .umiRateAmount{font-size:24px}
+ #tastingPrices .umiRateLabel{font-size:11px}
+ #tastingPrices .umiRateHeight{font-size:11px}
+ #tastingPrices .umiRateRules{font-size:11px}
+}
