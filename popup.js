@@ -13,7 +13,7 @@
  const minYear=2020,maxYear=2100;
  function labels(){
    $('umiCalendarButtonLabel').textContent=tr('Consultar calendário','View opening calendar');
-   $('umiEventTitle').textContent=tr('Calendário de funcionamento','Opening hours calendar');
+   $('umiEventTitle').textContent=tr('Calendário','Opening calendar');
    $('umiRegularHoursTitle').textContent=tr('Horário habitual','Regular opening hours');
    $('umiCalToday').textContent=tr('Hoje','Today');
    $('umiCalPrev').setAttribute('aria-label',tr('Mês anterior','Previous month'));
@@ -45,14 +45,16 @@
  function render(){
    labels();
    const {calendar,ready}=state(),cal=ready?calendar:null;
+   if(month.dataset.locale!==locale()){
    month.replaceChildren();
    for(let m=1;m<=12;m++){const op=el('option','',format(api.dateKey(viewYear,m,1),{month:'long'}));op.value=m;month.append(op)}
+   month.dataset.locale=locale();}
    month.value=String(viewMonth);
    if(!year.options.length){for(let y=minYear;y<=maxYear;y++){const op=el('option','',y);op.value=y;year.append(op)}}
    year.value=String(viewYear);
    $('umiCalPrev').disabled=viewYear===minYear&&viewMonth===1;$('umiCalNext').disabled=viewYear===maxYear&&viewMonth===12;
    const week=$('umiCalWeek');week.replaceChildren();
-   for(let i=0;i<7;i++){const name=format(api.dateKey(2024,1,i+1),{weekday:'short'}).replace(/\.$/,'');week.append(el('span','umiCalWeekday',name))}
+   for(let i=0;i<7;i++){const name=(lang()==='en'?['Mon','Tue','Wed','Thu','Fri','Sat','Sun']:['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'])[i];week.append(el('span','umiCalWeekday',name))}
    const first=new Date(Date.UTC(viewYear,viewMonth-1,1)),offset=(first.getUTCDay()+6)%7,count=new Date(Date.UTC(viewYear,viewMonth,0)).getUTCDate(),holidayMap=api.holidays(viewYear);
    days.replaceChildren();
    for(let i=0;i<offset;i++)days.append(el('span','umiCalBlank'));
