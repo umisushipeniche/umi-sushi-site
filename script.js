@@ -22,7 +22,7 @@ function renderTastingPrices(){
  const price=k=>{const raw=String(d[k]??'').trim();const n=Number(raw.replace(',','.'));return raw&&Number.isFinite(n)?n.toLocaleString(pt?'pt-PT':'en-IE',{style:'currency',currency:'EUR'}):'—'};
  const node=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
  const height=d.tasting_child_height||'110–130 cm';
- function adult(key){const n=node('div','umiRateAdult');n.append(node('span','umiRateLabel',tr('Adulto','Adult')),node('strong','umiRateAmount',price(key+'_adult')));return n}
+ function adult(key){const n=node('div','umiRateAdult');n.append(node('span','umiRateLabel',tr('Preço normal','Standard price')),node('strong','umiRateAmount',price(key+'_adult')));return n}
  function child(key){const n=node('div','umiRateChild');n.append(node('span','umiRateLabel',tr('Criança · Preço especial','Child · Special price')),node('span','umiRateHeight',tr('Altura: ','Height: ')+height),node('strong','umiRateAmount',price(key+'_child')));return n}
  function section(label){const n=node('section','umiRateGroup');n.append(node('h3','umiRateGroupTitle',label));return n}
  function meal(label,key){const n=node('div','umiRateMeal');n.append(node('h4','umiRateMealTitle',label),adult(key),child(key));return n}
@@ -34,7 +34,7 @@ function renderTastingPrices(){
  const free=node('div','umiRateFree'),freeCopy=node('div','umiRateFreeCopy');
  freeCopy.append(node('span','umiRateLabel',tr('Crianças','Children')),node('span','umiRateHeight',tr('Altura inferior a ','Height under ')+(d.tasting_free_height||'110 cm')));
  free.append(freeCopy,node('strong','umiRateFreeAmount',tr('GRÁTIS','FREE')));
- const rules=node('div','umiRateRules');rules.append(node('p','umiRateHeightRule',tr('Preço infantil baseado na altura, não na idade.','Child prices are based on height, not age.')),node('p','umiRateNotice',d['tasting_notice_'+lang]||''));
+ const rules=node('div','umiRateRules');rules.append(node('p','umiRateHeightRule',tr('Crianças com altura superior a 130 cm: preço normal.','Children taller than 130 cm: standard price.')),node('p','umiRateHeightRule',tr('Preço infantil baseado na altura, não na idade.','Child prices are based on height, not age.')),node('p','umiRateNotice',d['tasting_notice_'+lang]||''));
  el.append(weekday,weekend,free,rules);
 }
 
@@ -104,11 +104,42 @@ $('lang').onclick=()=>{lang=lang==='pt'?'en':'pt';localStorage.setItem('umi-lang
 (function(){const header=document.querySelector("header.top");if(!header)return;const update=()=>header.classList.toggle("scrolled",window.scrollY>40);window.addEventListener("scroll",update,{passive:true});update();})();
 
 
-// UMI Contactos: anonymous form submission; mail delivery is handled by the Worker, not the browser.
-(function(){const form=document.getElementById('contactForm');if(!form)return;const status=document.getElementById('contactStatus'),button=document.getElementById('contactSubmit');const translations={pt:{description:'Para qualquer questão mais específica, utilize o formulário em baixo. Entraremos em contacto o mais breve possível.',name:'Nome',phone:'Telefone',message:'Mensagem',consent:'Li e aceito a <a href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a> relativa ao tratamento dos dados deste contacto.',submit:'Enviar',sending:'A enviar…',success:'Mensagem enviada com sucesso. Entraremos em contacto brevemente.',unavailable:'O formulário está temporariamente indisponível. Escreva-nos para umisushi.peniche@gmail.com.',error:'Não foi possível enviar a mensagem. Tente novamente ou contacte-nos por email.'},en:{description:'For specific enquiries, please use the form below. We will reply as soon as possible.',name:'Name',phone:'Phone',message:'Message',consent:'I have read and accept the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> regarding the processing of this enquiry.',submit:'Send',sending:'Sending…',success:'Your message has been sent. We will get back to you soon.',unavailable:'The form is temporarily unavailable. Email us at umisushi.peniche@gmail.com.',error:'We could not send your message. Please try again or email us.'}};function current(){return translations[typeof lang==='string'&&lang==='en'?'en':'pt']}function translate(){const t=current();document.getElementById('contactDescription').textContent=t.description;form.querySelector('[data-contact-label="name"]').textContent=t.name;form.querySelector('[data-contact-label="phone"]').textContent=t.phone;form.querySelector('[data-contact-label="message"]').textContent=t.message;document.getElementById('contactConsentText').innerHTML=t.consent;if(!button.disabled)button.textContent=t.submit}document.getElementById('lang')?.addEventListener('click',()=>setTimeout(translate,0));translate();form.addEventListener('submit',async e=>{e.preventDefault();const t=current();status.textContent='';if(!form.reportValidity())return;button.disabled=true;button.textContent=t.sending;try{const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:form.elements.name.value.trim(),email:form.elements.email.value.trim(),phone:form.elements.phone.value.trim(),message:form.elements.message.value.trim(),website:form.elements.website.value,consent:document.getElementById('contactConsent').checked})});if(response.ok){status.textContent=t.success;form.reset()}else{status.textContent=response.status===503||response.status===404?t.unavailable:t.error}}catch(_){status.textContent=t.unavailable}finally{button.disabled=false;button.textContent=current().submit}})})();
+// UMI Contactos: language follows the document, including all language controls.
+(function(){
+ const form=document.getElementById('contactForm');if(!form)return;
+ const status=document.getElementById('contactStatus'),button=document.getElementById('contactSubmit');
+ const translations={
+ pt:{title:'CONTACTE-NOS',address:'Morada:',close:'Fechar',description:'Para qualquer questão mais específica, utilize o formulário em baixo. Entraremos em contacto o mais breve possível.',name:'Nome',email:'Email',phone:'Telefone',message:'Mensagem',consent:'Li e aceito a <a href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a> relativa ao tratamento dos dados deste contacto.',submit:'Enviar',sending:'A enviar…',success:'Mensagem enviada com sucesso. Entraremos em contacto brevemente.',unavailable:'O formulário está temporariamente indisponível. Escreva-nos para umisushi.peniche@gmail.com.',error:'Não foi possível enviar a mensagem. Tente novamente ou contacte-nos por email.'},
+ en:{title:'CONTACT US',address:'Address:',close:'Close',description:'For specific enquiries, please use the form below. We will reply as soon as possible.',name:'Name',email:'Email',phone:'Phone',message:'Message',consent:'I have read and accept the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> regarding the processing of this enquiry.',submit:'Send',sending:'Sending…',success:'Your message has been sent. We will get back to you soon.',unavailable:'The form is temporarily unavailable. Email us at umisushi.peniche@gmail.com.',error:'We could not send your message. Please try again or email us.'}
+ };
+ function current(){return translations[document.documentElement.lang.toLowerCase().startsWith('en')?'en':'pt']}
+ let resultKey='';
+ function translate(){
+   const t=current();
+   document.getElementById('contactTitle').textContent=t.title;
+   document.getElementById('contactAddressLabel').textContent=t.address;
+   document.getElementById('contactDescription').textContent=t.description;
+   const close=document.getElementById('contactClose');close.setAttribute('aria-label',t.close);close.title=t.close;
+   for(const key of ['name','email','phone','message'])form.querySelector('[data-contact-label="'+key+'"]').textContent=t[key];
+   document.getElementById('contactConsentText').innerHTML=t.consent;
+   button.textContent=button.disabled?t.sending:t.submit;
+   status.textContent=resultKey?t[resultKey]:'';
+ }
+ new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ document.addEventListener('umi:contact-open',translate);
+ translate();
+ form.addEventListener('submit',async e=>{
+   e.preventDefault();resultKey='';status.textContent='';if(!form.reportValidity())return;
+   button.disabled=true;translate();
+   try{
+     const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:form.elements.name.value.trim(),email:form.elements.email.value.trim(),phone:form.elements.phone.value.trim(),message:form.elements.message.value.trim(),website:form.elements.website.value,consent:document.getElementById('contactConsent').checked})});
+     if(response.ok){resultKey='success';form.reset()}else{resultKey=response.status===503||response.status===404?'unavailable':'error'}
+   }catch(_){resultKey='unavailable'}finally{button.disabled=false;translate()}
+ });
+})();
 
 // Contactos dialog behavior: nav opens, backdrop/close/Escape dismiss, keyboard focus stays inside.
-(function(){const dialog=document.getElementById('contactDialog'),panel=document.getElementById('contact'),close=document.getElementById('contactClose');if(!dialog||!panel||!close)return;let previousFocus=null;function open(){previousFocus=document.activeElement;dialog.hidden=false;document.body.classList.add('umiContactModalOpen');close.focus()}function dismiss(){dialog.hidden=true;document.body.classList.remove('umiContactModalOpen');if(location.hash==='#contact')history.replaceState(null,'',location.pathname+location.search);if(previousFocus&&previousFocus.isConnected)previousFocus.focus()}document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));close.addEventListener('click',dismiss);dialog.querySelector('.umiContactBackdrop').addEventListener('click',dismiss);document.addEventListener('keydown',e=>{if(dialog.hidden)return;if(e.key==='Escape'){e.preventDefault();dismiss()}else if(e.key==='Tab'){const focusable=[...panel.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([tabindex="-1"]),textarea:not([disabled]),select:not([disabled])')].filter(el=>el.getClientRects().length);if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});if(location.hash==='#contact')open();window.addEventListener('hashchange',()=>{if(location.hash==='#contact')open()})})();
+(function(){const dialog=document.getElementById('contactDialog'),panel=document.getElementById('contact'),close=document.getElementById('contactClose');if(!dialog||!panel||!close)return;let previousFocus=null;function open(){previousFocus=document.activeElement;document.dispatchEvent(new Event('umi:contact-open'));dialog.hidden=false;document.body.classList.add('umiContactModalOpen');close.focus()}function dismiss(){dialog.hidden=true;document.body.classList.remove('umiContactModalOpen');if(location.hash==='#contact')history.replaceState(null,'',location.pathname+location.search);if(previousFocus&&previousFocus.isConnected)previousFocus.focus()}document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));close.addEventListener('click',dismiss);dialog.querySelector('.umiContactBackdrop').addEventListener('click',dismiss);document.addEventListener('keydown',e=>{if(dialog.hidden)return;if(e.key==='Escape'){e.preventDefault();dismiss()}else if(e.key==='Tab'){const focusable=[...panel.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([tabindex="-1"]),textarea:not([disabled]),select:not([disabled])')].filter(el=>el.getClientRects().length);if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});if(location.hash==='#contact')open();window.addEventListener('hashchange',()=>{if(location.hash==='#contact')open()})})();
 
 
 // V3: accessible mobile header menu; keeps all existing destinations and dialogs.
