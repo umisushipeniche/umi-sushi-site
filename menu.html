@@ -346,7 +346,7 @@ function renderMode(overview,full,category,term){
  const grid=$('categoryOverview'),heading=$('categoryHeading');grid.hidden=!overview;$('cards').hidden=overview;heading.hidden=!category&&!term;$('overviewEnd').hidden=!overview||!loaded;
  grid.replaceChildren();heading.replaceChildren();
  const count=n=>n+' '+t(n===1?'prato':'pratos',n===1?'dish':'dishes');
- $('overviewFull').textContent=t('Ver todos os '+data.dishes.length+' pratos','View all '+data.dishes.length+' dishes');
+ $('overviewFull').textContent=t('Ver menu completo','View full menu');
  if(overview){for(const g of data.categories){
    const dishes=data.dishes.filter(d=>d.category===g.id);if(!dishes.length)continue;
    const cover=dishes.find(d=>d.number===covers[g.id]&&d.image)||dishes.find(d=>d.image)||dishes[0];
