@@ -1,0 +1,27 @@
+{
+  "enabled": true,
+  "seasons": [
+    {
+      "theme": "christmas",
+      "start_date": "2026-12-06",
+      "end_date": "2026-12-25",
+      "message_pt": "Feliz Natal e Boas Festas",
+      "message_en": "Merry Christmas & Happy Holidays",
+      "subtitle_pt": "UMI SUSHI deseja-lhe boas festas",
+      "subtitle_en": "Season's greetings from UMI SUSHI",
+      "decoration": true,
+      "animation": true
+    },
+    {
+      "theme": "new_year",
+      "start_date": "2026-12-26",
+      "end_date": "2027-01-06",
+      "message_pt": "Feliz Ano Novo 2027",
+      "message_en": "Happy New Year 2027",
+      "subtitle_pt": "Um novo ano, novos momentos à mesa",
+      "subtitle_en": "A new year, new moments together",
+      "decoration": true,
+      "animation": true
+    }
+  ]
+}
