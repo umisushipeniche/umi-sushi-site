@@ -37,6 +37,22 @@
       const n=(i*37+7)%100;
       f.style.setProperty('--x',n+'%');f.style.setProperty('--s',(3+i%5)+'px');
       f.style.setProperty('--o',String(.48+(i%5)*.11));f.style.setProperty('--d',(12+i%9)+'s');f.style.setProperty('--delay',-(i*3%23)+'s');f.style.setProperty('--drift',((i%7)-3)*13+'px');
+      if(s.theme==='christmas'&&i%4!==3){
+        const big=i%4<2;
+        f.classList.add('umiFestiveCrystal');
+        f.style.setProperty('--s',(big?14+(i*3)%9:7+i%4)+'px');
+        f.style.setProperty('--o',String(big?.74+(i%3)*.10:.50+(i%3)*.12));
+        f.style.setProperty('--spin',(i%2===0?1:-1)*(65+(i%5)*30)+'deg');
+        const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+        svg.setAttribute('viewBox','0 0 32 32');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.65');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');
+        for(let angle=0;angle<360;angle+=60){
+          const arm=document.createElementNS(ns,'path');arm.setAttribute('d','M16 16V2 M16 8L12 4 M16 8L20 4 M16 12L11 7 M16 12L21 7');arm.setAttribute('transform','rotate('+angle+' 16 16)');svg.append(arm);
+        }
+        f.append(svg);
+      }else if(s.theme==='christmas'){
+        f.style.setProperty('--s',(2+i%3)+'px');
+        f.style.setProperty('--o','.42');
+      }
       snow.append(f);
     }layer.append(snow);
   }

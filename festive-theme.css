@@ -10,8 +10,10 @@
 .umiFestiveGreeting .umiFestiveGreetingSub{display:block;margin-top:5px;font:500 10px/1.35 "DM Sans",sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#f1d8af}
 .umiFestiveSnow{position:absolute;inset:0;overflow:hidden}
 .umiFestiveFlake{position:absolute;top:-8px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff4dc;opacity:var(--o);box-shadow:0 0 7px #fff0c888;animation:umiFestiveFall var(--d) var(--delay) linear infinite;animation-play-state:paused}
+.umiFestiveCrystal{top:-24px;border-radius:0;background:none;color:#fff4e0;box-shadow:none;filter:drop-shadow(0 0 3px #ffe2a975)}
+.umiFestiveCrystal svg{display:block;width:100%;height:100%;overflow:visible}
 .umiFestiveLayer.is-visible .umiFestiveFlake{animation-play-state:running}
-@keyframes umiFestiveFall{0%{transform:translate3d(0,-12px,0)}100%{transform:translate3d(var(--drift),var(--fall,850px),0)}}
+@keyframes umiFestiveFall{0%{transform:translate3d(0,-12px,0) rotate(0deg)}100%{transform:translate3d(var(--drift),var(--fall,850px),0) rotate(var(--spin,0deg))}}
 .umiFestiveLayer[data-theme="new_year"] .umiFestiveFlake{background:#e8bc70}
 @media(max-width:600px){
  .umiFestiveCorner{top:68px;width:clamp(112px,35vw,180px);opacity:.91}
@@ -19,6 +21,7 @@
  .umiFestiveGreeting .umiFestiveGreetingTitle{font-size:clamp(23px,6.6vw,29px)}
  .umiFestiveGreeting .umiFestiveGreetingSub{font-size:9px;letter-spacing:.11em}
  .umiFestiveFlake{width:clamp(2.5px,var(--s),5px);height:clamp(2.5px,var(--s),5px)}
+ .umiFestiveCrystal{width:min(var(--s),19px);height:min(var(--s),19px)}
  .umiFestiveFlake:nth-child(n+15){display:none}
 }
 @media(prefers-reduced-motion:reduce){.umiFestiveSnow{display:none!important}.umiFestiveFlake{animation:none!important}}
