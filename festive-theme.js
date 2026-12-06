@@ -35,8 +35,8 @@
     for(let i=0;i<24;i++){
       const f=document.createElement('span');f.className='umiFestiveFlake';
       const n=(i*37+7)%100;
-      f.style.setProperty('--x',n+'%');f.style.setProperty('--s',(1.5+i%4*.65)+'px');
-      f.style.setProperty('--o',String(.18+(i%5)*.09));f.style.setProperty('--d',(12+i%9)+'s');f.style.setProperty('--delay',-(i*3%23)+'s');f.style.setProperty('--drift',((i%7)-3)*13+'px');
+      f.style.setProperty('--x',n+'%');f.style.setProperty('--s',(3+i%5)+'px');
+      f.style.setProperty('--o',String(.48+(i%5)*.11));f.style.setProperty('--d',(12+i%9)+'s');f.style.setProperty('--delay',-(i*3%23)+'s');f.style.setProperty('--drift',((i%7)-3)*13+'px');
       snow.append(f);
     }layer.append(snow);
   }
