@@ -25,3 +25,15 @@
  .umiFestiveFlake:nth-child(n+15){display:none}
 }
 @media(prefers-reduced-motion:reduce){.umiFestiveSnow{display:none!important}.umiFestiveFlake{animation:none!important}}
+
+/* Christmas layered snow: crisp fine-line crystals, soft crystals and star glints. */
+.umiFestiveLayer[data-theme="christmas"] .umiFestiveFlake{top:-22px}
+.umiFestiveSnow--crystal{color:#fffdf8;filter:drop-shadow(0 0 1px #fff3da55)}
+.umiFestiveSnow--soft{color:#fffdf8;filter:blur(1.7px) drop-shadow(0 0 3px #fff8e6);transform-origin:center}
+.umiFestiveSnow--spark{background:none;border-radius:0;color:#fffdf8;box-shadow:none;filter:blur(.35px) drop-shadow(0 0 2px #fff9e8)}
+.umiFestiveSnow--spark svg{display:block;width:100%;height:100%;overflow:visible}
+.umiFestiveSnow--dot{background:#fffdf8;box-shadow:0 0 2px #fff4dc88}
+@media(max-width:600px){
+ .umiFestiveLayer[data-theme="christmas"] .umiFestiveSnow--spark,.umiFestiveLayer[data-theme="christmas"] .umiFestiveSnow--dot{width:var(--s);height:var(--s)}
+ .umiFestiveLayer[data-theme="christmas"] .umiFestiveFlake:nth-child(n+15):nth-child(-n+20){display:block}
+}
